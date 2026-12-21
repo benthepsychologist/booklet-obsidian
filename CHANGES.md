@@ -2,6 +2,12 @@
 
 This file lists what changed in each release of the plugin. It did not exist before; it starts with an Unreleased section, and a release moves what is under it to a heading with its version (the version itself is set as `docs/release-flow.md` says).
 
+## 1.7.0
+
+**Stages 3 to 5 of the Design view: each kind of question's own settings and very modest rich text (stage 3), controls for the reading aids and the structure pieces (stage 4), and a widget, the six kinds of view, a listen and a question asked for each pick drawn as the Booklet view draws them (stage 5).** This is the real release of what the three pre-releases below carried. Nothing changed since `1.7.0-beta.3`; the sections below say what each one added.
+
+- **Not checked before this release:** a real phone or Android; the Spanish and French line for a question asked in the rows of a view (written, not yet checked by `/localize`); the older real-Obsidian checks 64 to 97 on Obsidian 1.11.7.
+
 ## 1.7.0-beta.3, stage 5 of the Design view
 
 **The Design view now draws a widget, the six kinds of view, a listen and a question asked for each pick as the Booklet view draws them, where it showed a card before.** Nothing in such a drawing can be pressed, typed in or played, and nothing a reader kept is shown in it.
