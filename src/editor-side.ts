@@ -8,7 +8,7 @@
  * as they were. There is no setting that hides it.
  */
 import { MarkdownView, type App, type Component, type Plugin, type TAbstractFile, type TFile, type WorkspaceLeaf } from "obsidian";
-import { EditorMode } from "./core/editor-mode";
+import { EditorMode } from "booklet-engine/editor-mode";
 import { allowDrop, dropPiece } from "./editor-drop";
 import { EditorPanel, PANEL_TYPE } from "./editor-view";
 import { setLeafMode } from "./switch";

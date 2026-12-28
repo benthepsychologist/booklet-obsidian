@@ -7,7 +7,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "./dom.mjs";
 import { core, lint, pythonAvailable, sleep } from "./helpers.mjs";
-import { HELD } from "./editor-fixture.mjs";
+import { HELD } from "booklet-engine/test/editor-fixture.mjs";
 
 const { PIECES, FORMAT_VERSION } = core;
 const { dropPiece, allowDrop, carries, lineUnder, PIECE_MIME } = await import("./.build/view.mjs");
@@ -119,7 +119,7 @@ test("a drop on a note that is not a booklet places nothing and says so; the fro
 	assert.match(Notice.said.join("|"), /This note is not a booklet/);
 	const empty = fakeEditor("");
 	await dropPiece(app, drag([PIECE_MIME], { [PIECE_MIME]: "Structure - front matter.md" }), empty);
-	assert.match(empty.text, /^---\nbooklet: "0\.20"/);
+	assert.match(empty.text, /^---\nbooklet: "0\.21"/);
 	const withProps = fakeEditor("---\ntags: a\n---\n\nWords.\n");
 	await dropPiece(app, drag([PIECE_MIME], { [PIECE_MIME]: "Structure - front matter.md" }), withProps);
 	assert.equal(withProps.text, "---\ntags: a\n---\n\nWords.\n", "a note that has properties already is not given a second block");

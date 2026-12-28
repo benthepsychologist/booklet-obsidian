@@ -7,7 +7,7 @@
  * svg that carried one). The same numbers are always under a closed "Show the numbers" as a table, so nothing is shown only
  * as a picture; a chart that cannot be drawn says why in one plain sentence in its place.
  */
-import { QUERY_WORDS, lineDomain, maxOf, minOf, niceScale, thinLabels, type Chart } from "./core";
+import { QUERY_WORDS, lineDomain, maxOf, minOf, niceScale, thinLabels, type Chart } from "booklet-engine";
 import { frameObserver } from "./frame-observer";
 
 /** The line chart's markers, one shape for each series (so two lines differ by more than colour). */

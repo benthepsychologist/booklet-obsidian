@@ -5,7 +5,7 @@
  * (allow-card.ts) and this page edit the same list, so whatever one writes the other shows.
  */
 import { Notice, PluginSettingTab, Setting, SettingPage, requireApiVersion, type App, type Plugin, type SettingDefinitionItem } from "obsidian";
-import { SUGGESTED_HOSTS, alsoCovers, hostList, normaliseEntry, type Allows, type EntryResult } from "./core";
+import { SUGGESTED_HOSTS, alsoCovers, hostList, normaliseEntry, type Allows, type EntryResult } from "booklet-engine";
 import { LOOKS, LOOK_LABELS, isLook, resolveLook, type Look } from "./look";
 import { ui } from "./design-text";
 

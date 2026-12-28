@@ -1,4 +1,4 @@
-// Checks 64 to 102 of plugin-check.js (plugin 1.6.0; 78 to 85 are stage 3, the other kinds' controls and the rich-text bar; 86 to 97 are stage 4, the fold switch, the pickers, hint and solution, notice, picture, figure and citation; 98 to 102 are stage 5, the canvas drawing a widget, the six views, a listen and a question asked for each pick): the Design view, in the real Obsidian (not jsdom). Every note is a made-up one of test/fixtures.mjs
+// Checks 64 to 102 of plugin-check.js (plugin 1.6.0; 78 to 85 are stage 3, the other kinds' controls and the rich-text bar; 86 to 97 are stage 4, the fold switch, the pickers, hint and solution, notice, picture, figure and citation; 98 to 102 are stage 5, the canvas drawing a widget, the six views, a listen and a question asked for each pick): the Design view, in the real Obsidian (not jsdom). Every note is a made-up one of the engine's test/fixtures.mjs
 // (written into the check's source vault) or is made up here and written into the check's own copy of the vault; nothing is written into --vault.
 //   64 the three modes: a booklet note opens in the Booklet view; the header buttons go between Markdown, Booklet and Design (all six
 //      moves); the setting "Open booklets in"; an ordinary note stays Markdown; a restart brings the Design view pane back (a pane that
@@ -1578,7 +1578,7 @@ lang: en
   /* ================= CHECKS 70 AND 71 ================= */
   // The Design view with Obsidian itself in Spanish (70) and in French (71): the language is Obsidian's own (localStorage "language", then
   // the app reloads, as the Language setting does). Every scene is judged at a desktop's width and at Obsidian's phone mode (390 x 844), in the light theme.
-  const STRINGS_TS = path.join(__dirname, "..", "src", "core", "design-strings.ts");
+  const STRINGS_TS = path.join(__dirname, "..", "node_modules", "booklet-engine", "engine", "core", "design-strings.ts");
   /**
    * The table's strings as the source file spells them: key -> {en, es, fr}. A key is written `tr("en", "es", "fr")` or `{ en: "...", es: "...", fr: "..." }`;
    * a string with no Spanish or French yet has no slot (the view shows it in English). The count of those is read from the file at run time, not fixed here.

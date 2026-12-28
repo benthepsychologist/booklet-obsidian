@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { bookletAround, ROOT } from "./helpers.mjs";
-import { FULL } from "./design-fixtures.mjs";
+import { FULL } from "booklet-engine/test/design-fixtures.mjs";
 import { openDesign, observerCount, doc } from "./design-harness.mjs";
 
 const { drawInertQuestion, drawInertReading, questionOfPiece, drawnByLine } = await import("./.build/view.mjs");

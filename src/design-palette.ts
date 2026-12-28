@@ -23,7 +23,7 @@ import {
 	sampleOf,
 	type CatalogueId,
 	type Piece,
-} from "./core";
+} from "booklet-engine";
 import { drawArt, artOf } from "./design-picture";
 import { drawInertQuery, drawInertQuestion, drawInertReading, questionOfPiece, queryOfPiece } from "./design-sample";
 import type { Drawer } from "./design-canvas-draw";

@@ -3,7 +3,7 @@
  * (its section 8: the tag field, svgRegions, gridSelect and their helpers) is taken out of the file as it
  * is, run over a jsdom document, and driven by presses and typing. The plugin's core is given the same
  * presses and the same words, and after every step both must hold the same answer, byte for byte as JSON.
- * Skipped when the booklet repository is not there (BOOKLET_REPO).
+ * Skipped when booklet.html is not there.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -146,7 +146,7 @@ function gridSteps() {
 	];
 }
 
-test("grid-select: the core stores what booklet.html stores, step by step", { skip: !existsSync(HTML) && `no booklet.html at ${HTML} (BOOKLET_REPO)` }, async () => {
+test("grid-select: the core stores what booklet.html stores, step by step", { skip: !existsSync(HTML) && `no booklet.html at ${HTML}` }, async () => {
 	const R = referenceEngines();
 	const e = Object.create(null);
 	const box = R.gridSelect(e, GRID, ["k"], {});
@@ -218,7 +218,7 @@ function regionSteps() {
 	];
 }
 
-test("svg-regions with no figure: the core stores what booklet.html stores, step by step", { skip: !existsSync(HTML) && `no booklet.html at ${HTML} (BOOKLET_REPO)` }, async () => {
+test("svg-regions with no figure: the core stores what booklet.html stores, step by step", { skip: !existsSync(HTML) && `no booklet.html at ${HTML}` }, async () => {
 	const R = referenceEngines();
 	const e = Object.create(null);
 	const box = R.svgRegions(e, REGIONS, ["k"], {});

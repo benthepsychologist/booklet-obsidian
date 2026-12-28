@@ -11,7 +11,7 @@ import { openView, press, testApp, typeInto, window as w } from "./dom.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CHECKIN, core, norm } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 
 process.env.TZ = "UTC";
 

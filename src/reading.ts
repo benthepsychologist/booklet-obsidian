@@ -5,7 +5,7 @@
  * and never the note's: which callout is folded, which step is on show, which source is open.
  */
 import { setIcon } from "obsidian";
-import { MARK_OPEN, MARK_CLOSE, noteFor, type Booklet, type CalloutBox, type Note, type Step } from "./core";
+import { MARK_OPEN, MARK_CLOSE, noteFor, type Booklet, type CalloutBox, type Note, type Step } from "booklet-engine";
 
 export interface ReadingHost {
 	/** Inline or block Markdown, drawn by Obsidian. */

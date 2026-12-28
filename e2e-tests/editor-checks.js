@@ -30,7 +30,7 @@ const { mobile } = require("./waits");
 
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const OBSIDIAN = arg("obsidian"), OUT = path.resolve(arg("out", "editor-checks-out")), ONLY = (arg("only", "") || "").split(",").filter(Boolean);
-const LINTER = process.env.BOOKLET_LINTER || "/workspace/booklet/lint-booklet.py";
+const LINTER = process.env.BOOKLET_LINTER || path.join(__dirname, "..", "node_modules", "booklet-engine", "lint-booklet.py");
 const REPO = path.join(__dirname, "..");
 const PLUGIN = path.resolve(arg("plugin", REPO));
 if (!OBSIDIAN) { console.error("--obsidian <binary> is required"); process.exit(2); }
@@ -44,7 +44,7 @@ const ok = (cond, msg) => { if (cond) { passes++; console.log("PASS  " + msg); }
 const eq = (a, b, msg) => ok(a === b, msg + (a === b ? "" : `\n      got      ${JSON.stringify(a)}\n      expected ${JSON.stringify(b)}`));
 
 // ---------------------------------------------------------------- the vault and the linter
-const FORMAT = fs.readFileSync(path.join(REPO, "src/core/linter-tables.ts"), "utf8").match(/"FORMAT_VERSION":\s*"([^"]+)"/)[1];
+const FORMAT = fs.readFileSync(path.join(REPO, "node_modules/booklet-engine/engine/core/linter-tables.ts"), "utf8").match(/"FORMAT_VERSION":\s*"([^"]+)"/)[1];
 const FRONT = `---\nbooklet: "${FORMAT}"\nid: local/made-up\ntitle: A made-up booklet\nlang: en\nversion: "0.1"\n---\n\n`;
 const BLANK = FRONT + "> [!module|module-1] M\n\nOne or two sentences about this module.\n\n> [!activity|activity-1] An activity\n\nSome words.\n\n> [!text|text-1] First question\n\n> [!module|module-1 end]\n";
 const HELD = fs.readFileSync(path.join(REPO, "test/page-notes/Editor held.booklet.md"), "utf8");
@@ -133,7 +133,7 @@ const HOME = { "Structure - front matter.md": "empty", "Structure - module.md": 
 const baseLint = {};
 
 // ---------------------------------------------------------------- the pieces
-const TABLE = fs.readFileSync(path.join(REPO, "src/core/pieces-table.ts"), "utf8");
+const TABLE = fs.readFileSync(path.join(REPO, "node_modules/booklet-engine/engine/core/pieces-table.ts"), "utf8");
 const PIECES = JSON.parse(TABLE.slice(TABLE.indexOf("= [", TABLE.indexOf("PIECE_SOURCES")) + 2, TABLE.lastIndexOf("]") + 1));
 const GT = { structure: "structure", questions: "questions", reading: "reading", data: "data", views: "views of data" };
 const pieceButton = (o, f) => o.page.locator(`.booklet-blocks-piece[aria-label="Add ${f.label} (${GT[f.group]})"]`);

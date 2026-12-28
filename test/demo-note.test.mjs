@@ -8,7 +8,7 @@ import { openView, testApp, words } from "./dom.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { core } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 
 process.env.TZ = "UTC";
 const TEXT = fixtures.GARDEN_DASHBOARDS;

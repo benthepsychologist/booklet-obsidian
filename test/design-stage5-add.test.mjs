@@ -9,7 +9,7 @@ import { window as w, click, words } from "./dom.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { core } from "./helpers.mjs";
-import { FULL } from "./design-fixtures.mjs";
+import { FULL } from "booklet-engine/test/design-fixtures.mjs";
 import { openDesign, observerCount, doc } from "./design-harness.mjs";
 
 const { drawInertQuery, drawInertQuestion, queryOfPiece, questionOfPiece, shrinkToFit, SHRINK_CLASSES } = await import("./.build/view.mjs");

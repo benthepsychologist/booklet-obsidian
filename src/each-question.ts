@@ -22,7 +22,7 @@
  * they leave it. Its pair stays in the answer, not drawn, and a copy comes back for it (at the end) when the pick is
  * made again.
  */
-import { pairFor, pickKey, pickWords, sourceOf, sourcePicks, type PickValue, type Question } from "./core";
+import { pairFor, pickKey, pickWords, sourceOf, sourcePicks, type PickValue, type Question } from "booklet-engine";
 import { nodeOf, passedOn, type QuestionHost, type Target } from "./questions";
 
 interface Copy {

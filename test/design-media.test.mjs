@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { core, bookletAround, BOOKLET } from "./helpers.mjs";
-import { fixtureFiles } from "./fixtures.mjs";
+import { fixtureFiles } from "booklet-engine/test/fixtures.mjs";
 
 const { parseDesign, walkDesign, blockLines, mediaIn, writeMedia, addMedia, holdsMedia, readParts, writeDescription, restOf, settingProblem, applyFormChange, eachSourcesFor, widgetBlocksFor, changeLines, needsAsking } = core;
 

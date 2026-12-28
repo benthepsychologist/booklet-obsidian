@@ -6,7 +6,7 @@
  * what it costs; the default is Not now. The names are the same everywhere: "Allow once", "Allow for this note", "Allow for this vault", and
  * the list is the "Allow list".
  */
-import { alsoCovers, hostList, normaliseEntry } from "./core";
+import { alsoCovers, hostList, normaliseEntry } from "booklet-engine";
 import type { MediaAllows } from "./settings";
 
 export type CardRequest =

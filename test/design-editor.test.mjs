@@ -12,8 +12,8 @@ import assert from "node:assert/strict";
 import { window as w, click, words, typeInto, press, testApp } from "./dom.mjs";
 import { core, ROOT } from "./helpers.mjs";
 import { readFileSync } from "node:fs";
-import { HELD } from "./editor-fixture.mjs";
-import { FULL, UNREAD, crlf, lineOf } from "./design-fixtures.mjs";
+import { HELD } from "booklet-engine/test/editor-fixture.mjs";
+import { FULL, UNREAD, crlf, lineOf } from "booklet-engine/test/design-fixtures.mjs";
 import { openDesign, doc } from "./design-harness.mjs";
 
 const { Setting, MarkdownView } = await import("./obsidian-stub.mjs");

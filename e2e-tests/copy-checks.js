@@ -1,4 +1,4 @@
-// Check 60 of plugin-check.js: the `copy` callout (format 0.19), in the real app. The note is the fixture "page-notes/Copy callout.booklet.md" of test/fixtures.mjs
+// Check 60 of plugin-check.js: the `copy` callout (format 0.19), in the real app. The note is the fixture "page-notes/Copy callout.booklet.md" of the engine's test/fixtures.mjs
 // (made up: a long text question with its folded solution, a choice with its folded hint, a fenced block marked ^marking, and one
 // copy line naming them), copied into each session's own copy of the vault. Real mouse and keyboard events, as a reader makes them:
 //   the button is a real button with the callout's words as its name, and a status region beside it that is empty until a press;

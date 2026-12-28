@@ -13,7 +13,7 @@
 import "./fixed-date.mjs";
 import { createHash } from "node:crypto";
 import { core } from "./helpers.mjs";
-import { vaultNotes } from "./fixtures.mjs";
+import { vaultNotes } from "booklet-engine/test/fixtures.mjs";
 import { pane } from "./pane.mjs";
 
 /** Made-up 0.16 notes the vault lacks: tabs with page breaks, and odd lines. */

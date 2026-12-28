@@ -6,7 +6,7 @@
  * `setAnswer` makes any answer, so that every byte outside the answer stays as it was written and nothing is normalised.
  */
 import { Notice, type App } from "obsidian";
-import { holdsSomething, listenNext, parseBooklet, RecordsWriteError, setAnswer, splitKey, type AnswerValue, type ListenAt, type ListenEvent } from "./core";
+import { holdsSomething, listenNext, parseBooklet, RecordsWriteError, setAnswer, splitKey, type AnswerValue, type ListenAt, type ListenEvent } from "booklet-engine";
 import { markdownViewOf, replaceInEditor } from "./markdown-view";
 
 /** One `listen` as a Booklet view holds it (view.ts listenOf). */

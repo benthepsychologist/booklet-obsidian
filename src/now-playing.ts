@@ -21,7 +21,7 @@
  * A framed player (an iframe: a video service) cannot move without reloading, so it is never lifted and stops with its page.
  */
 import type { App } from "obsidian";
-import { posIn, type ListenEvent } from "./core";
+import { posIn, type ListenEvent } from "booklet-engine";
 import type { ListenWriter } from "./listen-writer";
 import { dropListen, dropDevice, keepListen } from "./listen-store";
 import { firstMedia, HERE_CLASS, MEDIA_EVENTS, Track } from "./playing";

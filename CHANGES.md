@@ -2,6 +2,11 @@
 
 This file lists what changed in each release of the plugin. It did not exist before; it starts with an Unreleased section, and a release moves what is under it to a heading with its version (the version itself is set as `docs/release-flow.md` says).
 
+## Unreleased
+
+- **The engine is in the Booklet repository.** What reads, models and edits a booklet without touching Obsidian, with the piece texts and the icon list, is `engine/` in `benthepsychologist/booklet`. The plugin installs it at one commit and builds it into `main.js`.
+- **Format 0.21.** The notice names format 0.21, and the front matter the plugin writes is marked `booklet: "0.21"`.
+
 ## 1.7.0
 
 **Stages 3 to 5 of the Design view: each kind of question's own settings and very modest rich text (stage 3), controls for the reading aids and the structure pieces (stage 4), and a widget, the six kinds of view, a listen and a question asked for each pick drawn as the Booklet view draws them (stage 5).** This is the real release of what the three pre-releases below carried. Nothing changed since `1.7.0-beta.3`; the sections below say what each one added.

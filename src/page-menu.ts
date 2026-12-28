@@ -4,7 +4,7 @@
  * decides what a press does (`go`); this file only draws. Nothing here is ever written to the note: whether the panel is open and the
  * words in its search box are the pane's, in memory.
  */
-import { searchPages, searchWords, type ActTab, type Mention, type Place, type TreePage } from "./core";
+import { searchPages, searchWords, type ActTab, type Mention, type Place, type TreePage } from "booklet-engine";
 import { placeLink, type ScreenHost } from "./screens";
 
 /** What the menu keeps while the pane is open: is it open, and the words in its search box. */

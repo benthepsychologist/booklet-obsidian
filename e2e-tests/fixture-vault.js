@@ -1,4 +1,4 @@
-// Where the e2e scripts get their made-up notes: from test/fixtures.mjs, written into a temporary vault, never read from the repository's
+// Where the e2e scripts get their made-up notes: from the engine's test/fixtures.mjs, written into a temporary vault, never read from the repository's
 // test-vault (which holds only the built plugin in .obsidian/) and never written into it.
 //   const fv = require("./fixture-vault");
 //   await fv.load();                                  // once, at the start (fixtures.mjs is an ES module, so it is imported)
@@ -13,9 +13,9 @@ const { pathToFileURL } = require("url");
 const REPO = path.join(__dirname, "..");
 let fixtures = null;   // [{ path, text }]
 
-/** Imports test/fixtures.mjs. Idempotent; every other function here needs it to have finished. */
+/** Imports the engine's test/fixtures.mjs. Idempotent; every other function here needs it to have finished. */
 async function load() {
-  if (!fixtures) fixtures = (await import(pathToFileURL(path.join(REPO, "test", "fixtures.mjs")).href)).fixtureFiles();
+  if (!fixtures) fixtures = (await import(pathToFileURL(path.join(REPO, "node_modules", "booklet-engine", "engine", "test", "fixtures.mjs")).href)).fixtureFiles();
   return fixtures;
 }
 const loaded = () => { if (!fixtures) throw new Error("fixture-vault: call `await load()` before using the fixtures"); return fixtures; };

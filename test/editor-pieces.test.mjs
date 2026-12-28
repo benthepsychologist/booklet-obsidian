@@ -13,7 +13,7 @@ import { core, lint, pythonAvailable } from "./helpers.mjs";
 
 const { PIECES, planInsert, applyPlan, FORMAT_VERSION } = core;
 const HAVE_LINTER = pythonAvailable();
-const skip = HAVE_LINTER ? false : "the linter (BOOKLET_REPO) or python3 is not here";
+const skip = HAVE_LINTER ? false : "the linter or python3 is not here";
 
 const FRONT = `---\nbooklet: "${FORMAT_VERSION}"\nid: local/made-up\ntitle: A made-up booklet\nlang: en\nversion: "0.1"\n---\n\n`;
 const lineOf = (text, needle) => text.split("\n").findIndex((l) => l.includes(needle));

@@ -1,5 +1,5 @@
 /*
- * Removing one kept entry (src/core/write.ts removeEntry), on made-up files. The rule the format gives the writer
+ * Removing one kept entry (booklet-engine/engine/core/write.ts removeEntry), on made-up files. The rule the format gives the writer
  * (SPEC section 8): a kept entry is taken out as one item of its list, and every other member, item, block, records line
  * and blank line keeps its text. So each case here compares the whole note with the note as it would read had the
  * entry's own lines never been there, byte for byte, and the entries read back are the ones that were not removed.

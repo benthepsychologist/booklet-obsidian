@@ -50,7 +50,7 @@ import {
 	type QueryPlan,
 	type Row,
 	type Shows,
-} from "./core";
+} from "booklet-engine";
 import { drawWidgetBody } from "./engines";
 import { drawBody, keyOf, labeller, passedOn, type QuestionHost, type Target } from "./questions";
 import type { RowsUi } from "./query-view";

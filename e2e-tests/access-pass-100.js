@@ -1,6 +1,6 @@
 // The measured accessibility pass of plugin 1.0.0, run by hand (not part of plugin-check.js). One real Obsidian at a time, driven over CDP:
 //   PLAYWRIGHT=<node_modules> node access-pass-100.js --obsidian <binary> --out <dir> [--tag name] [--vault ../test-vault] [--only walk,contrast,phone,axe]
-// It writes <out>/<tag>-results.json and prints a line for every thing it measured. Made-up notes only (the fixtures of test/fixtures.mjs), written into a vault of its own for each session.
+// It writes <out>/<tag>-results.json and prints a line for every thing it measured. Made-up notes only (the fixtures of the engine's test/fixtures.mjs), written into a vault of its own for each session.
 //   walk      each screen by real key presses (Tab, Shift+Tab, Escape, Enter, arrows), no pointer: the stops, their names, their rings
 //   ax        the accessibility tree of each screen (Chrome's Accessibility.getFullAXTree): role, name, state of every control
 //   contrast  computed colour of every text and control style the plugin draws, light and dark, with the WCAG ratio
@@ -25,7 +25,7 @@ const say = (...a) => console.log(...a);
 const fact = (ok, text, extra) => { R.facts.push({ ok, text, extra }); say((ok ? "PASS " : "FAIL ") + text); };
 const info = text => { R.facts.push({ info: text }); say("INFO " + text); };
 
-// -------- the vault: the made-up notes of test/fixtures.mjs (loaded at the start of the run) --------
+// -------- the vault: the made-up notes of the engine's test/fixtures.mjs (loaded at the start of the run) --------
 const fixtureVault = require("./fixture-vault");
 const NOTES = () => ({
   "Every kind.booklet.md": fixtureVault.text("Every kind.booklet.md"),

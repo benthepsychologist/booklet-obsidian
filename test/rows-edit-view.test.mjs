@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { openView, testApp, click, until, words, typeInto, press, window as w } from "./dom.mjs";
 import { core, norm, assertOutsideUnchanged, fence } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 
 process.env.TZ = "UTC";
 

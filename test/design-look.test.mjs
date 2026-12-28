@@ -7,7 +7,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { window as w, words } from "./dom.mjs";
-import { FULL } from "./design-fixtures.mjs";
+import { FULL } from "booklet-engine/test/design-fixtures.mjs";
 import { openDesign } from "./design-harness.mjs";
 import { core } from "./helpers.mjs";
 

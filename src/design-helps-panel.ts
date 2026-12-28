@@ -11,8 +11,8 @@
  * stray line among the callouts) shows the reason and no controls.
  */
 import { Setting } from "obsidian";
-import { addHelp, helpOf, readHelps, removeHelp, writeHelpFold, writeHelpTitle, writeHelpWords, type DesignKind, type HelpKind, type RichWhere } from "./core";
-import type { DesignKey } from "./core";
+import { addHelp, helpOf, readHelps, removeHelp, writeHelpFold, writeHelpTitle, writeHelpWords, type DesignKind, type HelpKind, type RichWhere } from "booklet-engine";
+import type { DesignKey } from "booklet-engine";
 import type { Made } from "./design-rows";
 import { ui } from "./design-text";
 import { quietNames } from "./design-words";

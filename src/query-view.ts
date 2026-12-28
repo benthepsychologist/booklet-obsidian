@@ -8,7 +8,7 @@
  */
 import { getIcon, setIcon } from "obsidian";
 import { drawChart } from "./charts";
-import { QUERY_WORDS, REMOVING_WAITING, SENT_WAITING, badgesOf, buildChart, linkOf, opensRow, roleText, toneOf, type Cell, type EditSpec, type Group, type MoreField, type QueryPlan, type QueryViewState, type Question, type Role, type Row, type RowSet, type Tree, type WordPart } from "./core";
+import { QUERY_WORDS, REMOVING_WAITING, SENT_WAITING, badgesOf, buildChart, linkOf, opensRow, roleText, toneOf, type Cell, type EditSpec, type Group, type MoreField, type QueryPlan, type QueryViewState, type Question, type Role, type Row, type RowSet, type Tree, type WordPart } from "booklet-engine";
 
 /** What drawing a query needs from the view. */
 export interface QueryHost {

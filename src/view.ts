@@ -118,7 +118,7 @@ import {
 	type TreePage,
 	type ShownDraft,
 	type WordPart,
-} from "./core";
+} from "booklet-engine";
 import { drawCopy } from "./copy-view";
 import { openAllowCard, type AllowCard, type CardRequest } from "./allow-card";
 import { keepHeld, keepStepsOne, loadHeld, loadStepsOne } from "./held-store";

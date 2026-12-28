@@ -3,8 +3,8 @@
  * icon picker (the names of Booklet's icon set, drawn, searchable). Each opens, and gives back a promise that settles when it closes.
  */
 import { Modal, setIcon, type App } from "obsidian";
-import { BOOKLET_ICONS } from "./booklet-icons";
-import { BLIND, impactWords, type Impact } from "./core/editor-guard";
+import { BOOKLET_ICONS } from "booklet-engine/booklet-icons";
+import { BLIND, impactWords, type Impact } from "booklet-engine/editor-guard";
 
 class AskToChange extends Modal {
 	private done = false;

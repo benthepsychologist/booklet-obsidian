@@ -4,7 +4,7 @@
  * use the Editor for an open note. The Booklet view (view.ts) and the plugin-level writer (listen-writer.ts) both write this way.
  */
 import { MarkdownView, type App } from "obsidian";
-import { smallestEdit } from "./core";
+import { smallestEdit } from "booklet-engine";
 
 /** An open Markdown view of the note at `path`, if there is one. */
 export function markdownViewOf(app: App, path: string): MarkdownView | null {

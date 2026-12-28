@@ -1,6 +1,6 @@
 // Check 33 of plugin-check.js: pictures written as image definition lines (`![alt][name]`, 0.10.0), in the real app. The notes are made up
 // and written into the check's own copy of the vault, with small made-up image files:
-//   the demo note, the fixture "page-notes/Pictures.booklet.md" of test/fixtures.mjs, as it stands (its definition is in the shared data section), and a note of two
+//   the demo note, the fixture "page-notes/Pictures.booklet.md" of the engine's test/fixtures.mjs, as it stands (its definition is in the shared data section), and a note of two
 //   modules built from it, where one module holds the definitions and the other does not.
 // Each runs on a desktop's width and in Obsidian's phone mode (390 px), and writes nothing into any note.
 // plugin-check.js hands this file what it shares (the Obsidian launcher, the report, the paths); it returns the check function.

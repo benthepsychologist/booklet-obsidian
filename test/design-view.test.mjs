@@ -9,8 +9,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { core, bookletAround, ROOT } from "./helpers.mjs";
-import { HELD } from "./editor-fixture.mjs";
-import { ALL, BARE, FULL, UNREAD, crlf, lineOf } from "./design-fixtures.mjs";
+import { HELD } from "booklet-engine/test/editor-fixture.mjs";
+import { ALL, BARE, FULL, UNREAD, crlf, lineOf } from "booklet-engine/test/design-fixtures.mjs";
 import { FileView, MarkdownView } from "./obsidian-stub.mjs";
 import { openDesign, fakePane, EVERY_ICON } from "./design-harness.mjs";
 

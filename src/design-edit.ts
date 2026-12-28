@@ -58,7 +58,7 @@ import {
 	type RichAction,
 	type RichRefusal,
 	type RichWhere,
-} from "./core";
+} from "booklet-engine";
 import { pickIcon } from "./editor-modals";
 import { drawIcon } from "./design-picture";
 import { MediaPanel, type MediaState } from "./design-media-panel";
@@ -69,7 +69,7 @@ import { CopyPanel, drawEntriesSwitch, drawFoldSwitch, drawParentPicker, drawTab
 import { RowsPanel, type Made, type RowsState } from "./design-rows";
 import { ui } from "./design-text";
 import { kindName, quietNames } from "./design-words";
-import type { DesignKey } from "./core";
+import type { DesignKey } from "booklet-engine";
 
 /** The property that makes a note a booklet: a YAML key, shown as it is written. */
 const MARKER_KEY: string = "booklet";

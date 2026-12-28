@@ -11,7 +11,7 @@
  * buttons laid out two ways (a class on the question), so a press, the focus and the keyboard are not disturbed when
  * the pane changes width.
  */
-import type { Question } from "./core";
+import type { Question } from "booklet-engine";
 import { frameObserver } from "./frame-observer";
 import { nodeOf, pressed, type Label, type QuestionHost, type Target } from "./questions";
 

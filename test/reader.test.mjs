@@ -5,15 +5,15 @@ import { core, corpusDirs, corpusFiles, norm } from "./helpers.mjs";
 
 const fm = (marker) => `---\n${marker}\nid: test/r\ntitle: R\nlang: en\n---\n`;
 
-test("the marker: none, or not 0.x, is refused; 0.20 says nothing; another 0.x opens as it is with the notice; unquoted is read as text", () => {
+test("the marker: none, or not 0.x, is refused; 0.21 says nothing; another 0.x opens as it is with the notice; unquoted is read as text", () => {
 	const body = "\n> [!activity|a] A\n\n> [!text|t] T\n";
 	assert.equal(core.parseBooklet(`---\ntitle: R\n---\n${body}`).ok, false);
 	assert.equal(core.parseBooklet(body).ok, false);
 	for (const m of ['booklet: "1.0"', "booklet: 2", "booklet: words", 'booklet: "0.18.1"'])
 		assert.equal(core.parseBooklet(fm(m) + body).ok, false, m);
-	assert.equal(core.FORMAT_VERSION, "0.20");
+	assert.equal(core.FORMAT_VERSION, "0.21");
 	// the current format opens with no notice, however the marker is written
-	for (const m of ['booklet: "0.20"', "booklet: 0.20", "booklet: '0.20'"]) {
+	for (const m of ['booklet: "0.21"', "booklet: 0.21", "booklet: '0.21'"]) {
 		const now = core.parseBooklet(fm(m) + body);
 		assert.equal(now.ok, true, m);
 		assert.deepEqual(now.problems, [], m);
@@ -21,7 +21,7 @@ test("the marker: none, or not 0.x, is refused; 0.20 says nothing; another 0.x o
 		assert.equal(core.openingNotice(now, "0.11.0"), null, `${m}: no notice`);
 	}
 	// another 0.x opens as it is, with no notice for its marker alone (earlier or later)
-	for (const m of ['booklet: "0.19"', "booklet: 0.19", 'booklet: "0.18"', "booklet: 0.18", 'booklet: "0.17"', "booklet: 0.17", "booklet: '0.17'", 'booklet: "0.16"', 'booklet: "0.15"', 'booklet: "0.9"', 'booklet: "0.99"']) {
+	for (const m of ['booklet: "0.20"', 'booklet: "0.19"', "booklet: 0.19", 'booklet: "0.18"', "booklet: 0.18", 'booklet: "0.17"', "booklet: 0.17", "booklet: '0.17'", 'booklet: "0.16"', 'booklet: "0.15"', 'booklet: "0.9"', 'booklet: "0.99"']) {
 		const other = core.parseBooklet(fm(m) + body);
 		assert.equal(other.ok, true, m);
 		assert.deepEqual(other.unread, [], m);

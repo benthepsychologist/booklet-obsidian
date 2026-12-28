@@ -4,7 +4,7 @@
  * sends nothing anywhere. `navigator.clipboard.writeText` is called inside the click handler (the phone app only copies for a tap). If the
  * clipboard refuses it, the line says so and the text is shown in a read-only field, selected, for the reader to copy by hand.
  */
-import { plainWords, type CopyResult, type CopySegment } from "./core";
+import { plainWords, type CopyResult, type CopySegment } from "booklet-engine";
 
 /** How long the "Copied" line stays before it is emptied again. */
 const SAID_MS = 6000;

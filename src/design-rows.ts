@@ -27,8 +27,8 @@ import {
 	type MenuRows,
 	type Rows,
 	type RowsEdit,
-} from "./core";
-import type { DesignKey } from "./core";
+} from "booklet-engine";
+import type { DesignKey } from "booklet-engine";
 import { drawIcon } from "./design-picture";
 import { ui } from "./design-text";
 import { quietNames } from "./design-words";

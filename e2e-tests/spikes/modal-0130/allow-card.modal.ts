@@ -5,7 +5,7 @@
  * over src/allow-card.ts for a measuring build only (e2e-tests/spikes/modal-0130/README in docs/modal-0130.md). `app` is the one new option.
  */
 import { Modal, type App } from "obsidian";
-import { alsoCovers, hostList, normaliseEntry } from "./core";
+import { alsoCovers, hostList, normaliseEntry } from "booklet-engine";
 import type { MediaAllows } from "./settings";
 
 /** The spike builds with these on; the "plain" build turns them off to show what the Modal exposes by itself. */

@@ -6,7 +6,7 @@
  * once, so typing keeps its focus while the rows below it are drawn again (what the state leaves: core/view-state.ts).
  */
 import { setIcon } from "obsidian";
-import { QUERY_WORDS, applyViewState, openAllRows, sortKeys, wantsControls, type QueryPlan, type QueryViewState } from "./core";
+import { QUERY_WORDS, applyViewState, openAllRows, sortKeys, wantsControls, type QueryPlan, type QueryViewState } from "booklet-engine";
 import { drawQueryPlan, type NestHooks, type QueryHost } from "./query-view";
 
 type Plan = Extract<QueryPlan, { kind: "rows" }>;

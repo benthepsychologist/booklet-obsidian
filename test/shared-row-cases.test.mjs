@@ -1,10 +1,8 @@
 /*
- * The cases the Booklet repository shares with every writer and reader of rows, run against this plugin's own code. They were made by running
- * this plugin's core (`applyInFence` with `applyAdd`, `applyDelete` and `applyAct`; `withPending` and `rowIds`), and the browser reader
- * (renderer 0.20.2) runs the same files against its port, so the two cannot drift apart without a test failing.
- *
- * The files are copies of the Booklet repository's own `test/apply-vectors.json` and `test/pending-vectors.json` (and `test/id-vectors.json`,
- * run by id-vectors.test.mjs). A later copy replaces each whole, byte for byte, never edited here: see README.md, "Shared test cases".
+ * The cases every writer and reader of rows shares, run against the installed engine's code (`applyInFence` with `applyAdd`,
+ * `applyDelete` and `applyAct`; `withPending` and `rowIds`). The browser reader runs the same files against its port, so the two
+ * cannot drift apart without a test failing. The files are the Booklet repository's `test/apply-vectors.json` and
+ * `test/pending-vectors.json` (and `test/id-vectors.json`, run by id-vectors.test.mjs), read from the installed package.
  *
  * An apply case is a whole note, one act and the whole note after it (or the word of the refusal), so a pass shows that nothing outside the
  * block's fences moved. `@PAD@` in a case's text and act (and in its expected text) stands for `pad` letters x, to make a big block without a
@@ -13,11 +11,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
-import { core } from "./helpers.mjs";
+import { join } from "node:path";
+import { BOOKLET, core } from "./helpers.mjs";
 
 const { applyInFence, applyAdd, applyDelete, applyAct, sameValue, sameOption, DATA_FILE_MAX, withPending, rowIds } = core;
 
-const file = (name) => new URL(`./${name}`, import.meta.url);
+const file = (name) => join(BOOKLET, "test", name);
 const apply = JSON.parse(readFileSync(file("apply-vectors.json"), "utf8"));
 const pending = JSON.parse(readFileSync(file("pending-vectors.json"), "utf8"));
 

@@ -30,7 +30,8 @@ jobs:
       - run: npm ci
 
       - name: Test
-        # The corpus tests skip here (no Booklet repository or kit starters on the runner); the rest run.
+        # npm ci installs the engine with its repository's examples, linter and shared cases, so every test over them runs.
+        # The one skip is the kit starters, which are not on the runner.
         run: npm test
 
       - name: The vault copies are a fresh production build

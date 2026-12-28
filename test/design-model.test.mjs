@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { core, bookletAround, ROOT } from "./helpers.mjs";
-import { ALL, BARE, FULL, IMPLICIT, ONE_ACTIVITY, PAGES_ONLY, UNREAD, crlf } from "./design-fixtures.mjs";
+import { ALL, BARE, FULL, IMPLICIT, ONE_ACTIVITY, PAGES_ONLY, UNREAD, crlf } from "booklet-engine/test/design-fixtures.mjs";
 
 const { parseDesign, walkDesign, levelOf, nameOf, crumbOf, addChoices, moveTargets, needsAsking, containerAdds, canPlacePiece, insertPiece, checkDesign, LEVELS, LEVEL_ICONS, iconNamesOf, WORDS_PIECE, PIECES, DESIGN_STRINGS, say, plural, langOf, t, tn, EMPTY_TEXT } = core;
 

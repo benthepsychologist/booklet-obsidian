@@ -15,12 +15,12 @@
  * and the sections are `<details>`. The words are English; the plugin does not localise.
  */
 import { ItemView, MarkdownView, Notice, Platform, type Editor, type WorkspaceLeaf } from "obsidian";
-import { changeLine, removeField, removeOption, renameField, renameId, renameOption, type FieldBlock, type LineView, type OptionList, type SettingsModel } from "./core/editor-actions";
-import { analyse, panelModel } from "./core/editor-analysis";
-import { isCountedSetting } from "./core/editor-guard";
-import { removeWord, setFlag, setValue } from "./core/editor-line";
-import { PIECE_GROUPS, piecesOf, type Piece } from "./core/editor-pieces";
-import { HAS_FRONT } from "./core/editor-place";
+import { changeLine, removeField, removeOption, renameField, renameId, renameOption, type FieldBlock, type LineView, type OptionList, type SettingsModel } from "booklet-engine/editor-actions";
+import { analyse, panelModel } from "booklet-engine/editor-analysis";
+import { isCountedSetting } from "booklet-engine/editor-guard";
+import { removeWord, setFlag, setValue } from "booklet-engine/editor-line";
+import { PIECE_GROUPS, piecesOf, type Piece } from "booklet-engine/editor-pieces";
+import { HAS_FRONT } from "booklet-engine/editor-place";
 import { PIECE_MIME } from "./editor-drop";
 import { pickIcon } from "./editor-modals";
 import { forEachWindow, listenOn, type EditorSide } from "./editor-side";

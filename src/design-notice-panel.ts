@@ -8,8 +8,8 @@
  * the Markdown below is how it is edited. A line that is not one of the four keys is listed as kept as written, and is never touched.
  */
 import { Setting } from "obsidian";
-import { NOTICE_KEYS, readNotice, sourceIsLink, writeNoticeField, type DesignKind, type NoticeKey } from "./core";
-import type { DesignKey } from "./core";
+import { NOTICE_KEYS, readNotice, sourceIsLink, writeNoticeField, type DesignKind, type NoticeKey } from "booklet-engine";
+import type { DesignKey } from "booklet-engine";
 import type { Made, RowsIO } from "./design-rows";
 import { ui } from "./design-text";
 import { quietNames } from "./design-words";

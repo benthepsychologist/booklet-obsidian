@@ -10,8 +10,8 @@
  * piece goes where the cursor is.
  */
 import type { App, Editor } from "obsidian";
-import { PIECES } from "./core/editor-pieces";
-import type { InsertPlan } from "./core/editor-place";
+import { PIECES } from "booklet-engine/editor-pieces";
+import type { InsertPlan } from "booklet-engine/editor-place";
 import { placePiece } from "./editor-write";
 
 /** The data type a piece is dragged under: the file name of the piece. */

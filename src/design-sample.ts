@@ -24,7 +24,7 @@
  * words, `hasRemoteMedia`). A matrix's resize observer is disconnected with the drawing.
  */
 import { MarkdownRenderer, type App, type Component } from "obsidian";
-import { askedOfRows, hasRemoteMedia, mediaWords, parseBooklet, planQuery, type Activity, type Booklet, type Question, type QuerySegment, type RecordsRead } from "./core";
+import { askedOfRows, FORMAT_VERSION, hasRemoteMedia, mediaWords, parseBooklet, planQuery, type Activity, type Booklet, type Question, type QuerySegment, type RecordsRead } from "booklet-engine";
 import { drawQueryPlan, type QueryHost } from "./query-view";
 import { Listens, type ListenIO } from "./listen-view";
 import { drawQuestion, type QuestionHost, type Target } from "./questions";
@@ -203,7 +203,7 @@ export function drawInertQuery(o: InertOptions, found: FoundQuery, drawn: Date =
 	return { card, opened };
 }
 
-const WRAP = (block: string): string => `---\nbooklet: "0.20"\n---\n\n> [!activity|sample] Sample\n\n${block}\n`;
+const WRAP = (block: string): string => `---\nbooklet: "${FORMAT_VERSION}"\n---\n\n> [!activity|sample] Sample\n\n${block}\n`;
 
 /** The first question a piece's own text holds, read as it would be in an activity, with the activity it is in (a shared menu the piece carries is found). */
 export function questionOfPiece(text: string): { activity: Activity; question: Question } | null {

@@ -11,7 +11,7 @@ import { NowPlaying } from "./now-playing";
 import { BookletView, VIEW_TYPE } from "./view";
 import { DESIGN_VIEW_TYPE, DesignView } from "./design-view";
 import { MODE_ICONS, iconName, ui } from "./design-text";
-import { KEY_GROUPS, t } from "./core";
+import { KEY_GROUPS, t } from "booklet-engine";
 import { EditorSide } from "./editor-side";
 import { installViewSwitch, isBookletFile, setLeafMode, type LeafMode } from "./switch";
 
