@@ -1,9 +1,9 @@
 /*
- * The panel is built from the linter's own tables and from pieces/, and nothing in it names a kind by hand. These tests hold the
- * generated files to their sources: the committed tables must equal what the linter says now, the committed pieces must equal the
- * folder, the engine's hand-written copies of the tables (lines.ts, booklet-icons.ts) must agree with the linter, and every kind
- * and every view the linter defines must have a piece to place. A change to the format that adds a kind makes this file fail until a
- * piece is written for it.
+ * The panel is built from the engine's tables and from pieces/, and nothing in it names a kind by hand. These tests hold the
+ * tables to the linter and the piece table to its folder: the engine's tables must equal what the linter says now, the
+ * committed pieces must equal the folder, the engine's hand-written copies of the tables (lines.ts, booklet-icons.ts) must
+ * agree with the linter, and every kind and every view the linter defines must have a piece to place. A change to the
+ * format that adds a kind makes this file fail until the tables hold it and a piece is written for it.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -16,22 +16,24 @@ import { BOOKLET_ICONS } from "./.build/screens.mjs";
 const { LINTER_TABLES, PIECES, PIECE_GROUPS, KIND_SETTINGS, NO_ID_KINDS, QUERY_VIEWS, FORMAT_VERSION } = core;
 const skip = pythonAvailable() ? false : "the linter or python3 is not here";
 
-// the linter's tables, read a second way: not by the generator's snippet but by one written here
+// the linter's tables, read by running its module
 const LINTER_NOW = () =>
 	py(
 		`
-import importlib.util, json, sys
+import importlib.util, json, re, sys
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("lint_for_tables_test", sys.argv[1])
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 print(json.dumps({"v": m.FORMAT_VERSION, "kinds": {k: list(v) for k, v in m.KIND_SETTINGS.items()}, "noid": sorted(m.NO_ID_KINDS),
-  "questions": sorted(m.QUESTION_KINDS), "views": list(m.QUERY_VIEWS), "icons": sorted(m.ICON_NAMES), "num": list(m.NUMBER_SETTINGS)}))
+  "questions": sorted(m.QUESTION_KINDS), "views": list(m.QUERY_VIEWS), "icons": sorted(m.ICON_NAMES), "num": list(m.NUMBER_SETTINGS),
+  "patterns": {n: [getattr(m, n).pattern, "i" if getattr(m, n).flags & re.IGNORECASE else "", getattr(m, n).flags & ~(re.UNICODE | re.IGNORECASE)]
+    for n in ["CALLOUT_LINE", "CALLOUT_ANY", "ID_PATTERN", "FENCE_LINE", "THEMATIC_BREAK", "BULLET", "TASK", "NUMBERED", "NESTED_BULLET"]}}))
 `,
 		[LINTER],
 	);
 
-test("the generated linter tables are the linter's tables, in the linter's order", { skip }, () => {
+test("the engine's tables are the linter's tables, in the linter's order", { skip }, () => {
 	const now = LINTER_NOW();
 	assert.equal(LINTER_TABLES.FORMAT_VERSION, now.v, "the format version");
 	assert.deepEqual(Object.fromEntries(LINTER_TABLES.KIND_SETTINGS), now.kinds, "the kinds and what each takes");
@@ -41,6 +43,7 @@ test("the generated linter tables are the linter's tables, in the linter's order
 	assert.deepEqual(LINTER_TABLES.QUERY_VIEWS, now.views, "the query views");
 	assert.deepEqual(LINTER_TABLES.ICON_NAMES, now.icons, "the icon names");
 	assert.deepEqual(LINTER_TABLES.NUMBER_SETTINGS, now.num, "the number settings");
+	assert.deepEqual(Object.fromEntries(Object.entries(LINTER_TABLES.patterns).map(([n, p]) => [n, [p.source, p.flags, 0]])), now.patterns, "the line patterns");
 });
 
 test("the generator, run with --check, finds nothing stale", { skip }, () => {

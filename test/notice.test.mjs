@@ -12,11 +12,11 @@ import { core, corpusFiles } from "./helpers.mjs";
 
 const PLUGIN = "0.11.0";
 const UPDATE = "To update: Settings, Community plugins, Check for updates.";
-const IS_PLUGIN = "This is Booklet plugin 0.11.0, which reads format 0.20.";
+const IS_PLUGIN = "This is Booklet plugin 0.11.0, which reads format 0.21.";
 
-const front = (marker = "0.20") => `---\nbooklet: "${marker}"\nid: made/up\ntitle: Made up\nlang: en\n---\n`;
+const front = (marker = "0.21") => `---\nbooklet: "${marker}"\nid: made/up\ntitle: Made up\nlang: en\n---\n`;
 /** A note: its front matter is six lines, a blank line follows, and the body starts on line 8. */
-const note = (body, marker = "0.20") => `${front(marker)}\n${body}`;
+const note = (body, marker = "0.21") => `${front(marker)}\n${body}`;
 const BASE = "> [!activity|a] A\n\n> [!text|t] T\n";
 /** The line (counting from 1, front matter included) of the first line of the file that holds `needle`. */
 const lineOf = (text, needle) => text.split(/\r?\n/).findIndex((l) => l.includes(needle)) + 1;
@@ -162,7 +162,7 @@ test("several at once, in file order, with a later marker; a long line is cut; a
 	const long = "> [!text|t shiny:1] " + "A very long question that goes on and on ".repeat(5);
 	const body = `> [!activity|a] A\n\n${long}\n\n> [!lesson|x] L\n\n> [!group]\n> > [!number|n mx:5] N\n\n\`\`\`booklet bookmarks\n{}\n\`\`\`\n`;
 	for (const eol of ["\n", "\r\n"]) {
-		const t = note(body, "0.21").replace(/\n/g, eol);
+		const t = note(body, "0.22").replace(/\n/g, eol);
 		const n = noticeOf(t);
 		assert.deepEqual(
 			n?.entries.map((e) => e.slice(0, e.indexOf(":"))),
@@ -186,7 +186,7 @@ test("several at once, in file order, with a later marker; a long line is cut; a
 });
 
 test("the view lists the notice first, with the plugin's own version from its manifest, and counts what it says", async () => {
-	const t = note(`${BASE}\n> [!lesson|x] The lesson\n\n> [!text|u hidden] U\n`, "0.21");
+	const t = note(`${BASE}\n> [!lesson|x] The lesson\n\n> [!text|u hidden] U\n`, "0.22");
 	const v = openView(t, { path: "Made up.booklet.md" });
 	await v.settled();
 	const root = v.view.contentEl;
@@ -196,7 +196,7 @@ test("the view lists the notice first, with the plugin's own version from its ma
 	const first = box.querySelector("ul > li");
 	assert.ok(first.classList.contains("booklet-notice"), "the notice is the first item");
 	assert.deepEqual([...first.querySelectorAll(":scope > p")].map((p) => p.textContent), [
-		"This is Booklet plugin 9.8.7, which reads format 0.20.",
+		"This is Booklet plugin 9.8.7, which reads format 0.21.",
 		"This view does not read these 2 parts of the note. They stay in the file exactly as written, and the rest of the note works as usual:",
 		`A newer version of the plugin may read this note. ${UPDATE}`,
 	]);
@@ -223,7 +223,7 @@ test("the rest of the note still draws and takes answers; what is not read is by
 		"",
 		"> [!text|u hidden shiny:1] Another",
 	];
-	const t = note(`> [!activity|a] A\n\n> [!choice|c] Pick\n- [ ] One\n- [ ] Two\n\n> [!text|t] Say\n\n${odd.join("\n")}\n`, "0.21");
+	const t = note(`> [!activity|a] A\n\n> [!choice|c] Pick\n- [ ] One\n- [ ] Two\n\n> [!text|t] Say\n\n${odd.join("\n")}\n`, "0.22");
 	const v = openView(t, { path: "Made up.booklet.md" });
 	await v.settled();
 	const root = v.view.contentEl;
@@ -249,7 +249,7 @@ test("the rest of the note still draws and takes answers; what is not read is by
 	const design = core.designText(after).replace(/\s+$/, "");
 	assert.equal(design, core.designText(t).replace(/\s+$/, ""), "the design is unchanged");
 	for (const line of odd) assert.ok(after.includes(line + "\n") || after.endsWith(line), `kept as written: ${JSON.stringify(line)}`);
-	assert.ok(after.startsWith(front("0.21")), "the marker is the one the file came with");
+	assert.ok(after.startsWith(front("0.22")), "the marker is the one the file came with");
 	// and the notice is still there with the same entries after the redraw
 	assert.equal(root.querySelector(".booklet-problems summary").textContent, "4 things in this note could not be read", "the lesson, the block and the two settings");
 	v.close();

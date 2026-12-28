@@ -57,7 +57,7 @@ test("a copy line is read: its id, its button words, its ids in order, its lead-
 	assert.equal(c.label, "Copy for my tutor");
 	assert.deepEqual(c.of, ["why", "why/hint", "why/solution", "pick"]);
 	assert.equal(c.prompt, "Please score my answer from 0 to 5.");
-	assert.equal(core.FORMAT_VERSION, "0.20");
+	assert.equal(core.FORMAT_VERSION, "0.21");
 });
 
 test("a copy line needs no id of its own: `[!copy|of:a]` is read, and a lead-in of several lines keeps them", () => {
