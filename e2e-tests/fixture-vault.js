@@ -13,7 +13,7 @@ const { pathToFileURL } = require("url");
 const REPO = path.join(__dirname, "..");
 let fixtures = null;   // [{ path, text }]
 
-/** Imports the engine's the engine's test/fixtures.mjs. Idempotent; every other function here needs it to have finished. */
+/** Imports the engine's test/fixtures.mjs. Idempotent; every other function here needs it to have finished. */
 async function load() {
   if (!fixtures) fixtures = (await import(pathToFileURL(path.join(REPO, "node_modules", "booklet-engine", "engine", "test", "fixtures.mjs")).href)).fixtureFiles();
   return fixtures;
