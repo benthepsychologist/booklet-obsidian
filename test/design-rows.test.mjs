@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { window as w, click, words, typeInto, press } from "./dom.mjs";
 import { core, bookletAround } from "./helpers.mjs";
-import { lineOf } from "./design-fixtures.mjs";
+import { lineOf } from "booklet-engine/test/design-fixtures.mjs";
 import { openDesign, doc } from "./design-harness.mjs";
 
 const { Setting } = await import("./obsidian-stub.mjs");

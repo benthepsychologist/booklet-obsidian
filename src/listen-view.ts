@@ -12,7 +12,7 @@
  *   - a position left in the device store by a kill is added to the note at the next start, if the note was not changed since.
  */
 import type { App } from "obsidian";
-import { answeredOf, clock, plainText, holdsSomething, listenNext, posIn, questionsOf, splitKey, type AnswerValue, type ListenEvent, type NavModel, type Question } from "./core";
+import { answeredOf, clock, plainText, holdsSomething, listenNext, posIn, questionsOf, splitKey, type AnswerValue, type ListenEvent, type NavModel, type Question } from "booklet-engine";
 import { dropListen, keepListen, loadListens } from "./listen-store";
 import { mediaEvent, Track } from "./playing";
 import { keyOf, pressed, type QuestionHost, type Target } from "./questions";

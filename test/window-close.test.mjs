@@ -10,7 +10,7 @@ import { openView, testApp, typeInto, window as w, until } from "./dom.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { core, sleep } from "./helpers.mjs";
-import { EVERY_KIND } from "./fixtures.mjs";
+import { EVERY_KIND } from "booklet-engine/test/fixtures.mjs";
 const { windowGone } = await import("./.build/view.mjs");
 
 const NOTE = EVERY_KIND;

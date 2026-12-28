@@ -9,7 +9,7 @@ import { openView, typeInto, window as w } from "./dom.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { assertOutsideUnchanged, core, norm, sha } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 import { testApp } from "./dom.mjs";
 
 const QUIZ = fixtures.QUIZ;

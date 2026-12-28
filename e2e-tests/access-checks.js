@@ -1,5 +1,5 @@
 // Checks 42 to 45 of plugin-check.js: the view by keyboard alone, with reduced motion and at 200% zoom, in the real app. The note is
-// the fixture "page-notes/Keyboard walk.booklet.md" of test/fixtures.mjs (made up: one question of every kind, a folded group, a repeating activity with twelve kept
+// the fixture "page-notes/Keyboard walk.booklet.md" of the engine's test/fixtures.mjs (made up: one question of every kind, a folded group, a repeating activity with twelve kept
 // days, a table, bars and a line), copied into each check's own copy of the vault.
 //   42 the walk: from the pane's tab, Tab and Shift+Tab (real key presses) reach every control of the activity page in the page's
 //      order, each stop with a visible focus ring, no trap, and the way back is the same way;

@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { core, LINTER, py, pythonAvailable } from "./helpers.mjs";
 
 const { parseLine, strayWords, setFlag, setValue, setId, removeWord, valueProblem, settingsOf, takesId, isKnownKind, LINTER_TABLES } = core;
-const skip = pythonAvailable() ? false : "the linter (BOOKLET_REPO) or python3 is not here";
+const skip = pythonAvailable() ? false : "the linter or python3 is not here";
 
 // Python's reading of each line: the linter's CALLOUT_LINE, then callout_words on the kind and the bar
 function linterReads(lines) {

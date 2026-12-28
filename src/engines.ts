@@ -34,7 +34,7 @@ import {
 	regionsOf,
 	rowFor,
 	type Question,
-} from "./core";
+} from "booklet-engine";
 import { drawEach } from "./each-question";
 import { earlierGroup, keyOf, pressHold, pressed, type Holdable, type PressHold, type QuestionHost, type Target } from "./questions";
 

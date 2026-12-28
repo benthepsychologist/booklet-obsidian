@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import esbuild from "esbuild";
-import { core, ROOT } from "./helpers.mjs";
+import { core, ROOT, ENGINE } from "./helpers.mjs";
 import { BOOKLET_ICONS } from "./.build/screens.mjs";
 
 mkdirSync(join(ROOT, "test", ".build"), { recursive: true });
@@ -26,7 +26,7 @@ await esbuild.build({
 const { artOf, ART_FILES } = await import("./.build/design-art.mjs");
 
 const { PIECES } = core;
-const PIECE_FILES = readdirSync(join(ROOT, "pieces")).filter((f) => f.endsWith(".md"));
+const PIECE_FILES = readdirSync(join(ENGINE, "pieces")).filter((f) => f.endsWith(".md"));
 
 const ALLOWED_TAGS = new Set(["g", "rect", "circle", "ellipse", "path", "line", "polyline", "polygon", "text"]);
 const TONES = new Set(["structure", "question", "reading", "view", "data"]);
@@ -60,7 +60,7 @@ test("the pieces are the 56 files, in the five groups the art is made for", () =
 
 test("every piece file has art, and no art is kept for a file that is not there", () => {
 	for (const p of PIECES) assert.ok(ART_FILES.includes(p.file), `no art for ${p.file}`);
-	for (const f of ART_FILES) assert.ok(existsSync(join(ROOT, "pieces", f)), `art for ${f}, which is not in pieces/`);
+	for (const f of ART_FILES) assert.ok(existsSync(join(ENGINE, "pieces", f)), `art for ${f}, which is not in pieces/`);
 	assert.equal(new Set(ART_FILES).size, ART_FILES.length, "a file is listed twice");
 	assert.equal(ART_FILES.length, PIECES.length);
 });

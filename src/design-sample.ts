@@ -24,7 +24,7 @@
  * words, `hasRemoteMedia`). A matrix's resize observer is disconnected with the drawing.
  */
 import { MarkdownRenderer, type App, type Component } from "obsidian";
-import { askedOfRows, hasRemoteMedia, mediaWords, parseBooklet, planQuery, type Activity, type Booklet, type Question, type QuerySegment, type RecordsRead } from "./core";
+import { askedOfRows, hasRemoteMedia, mediaWords, parseBooklet, planQuery, type Activity, type Booklet, type Question, type QuerySegment, type RecordsRead } from "booklet-engine";
 import { drawQueryPlan, type QueryHost } from "./query-view";
 import { Listens, type ListenIO } from "./listen-view";
 import { drawQuestion, type QuestionHost, type Target } from "./questions";

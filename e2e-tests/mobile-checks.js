@@ -6,7 +6,7 @@
 // its media rules, its file system, the lock screen or the app being killed, and it is not a phone's pixel density or a finger's accuracy.
 //
 // For viewports 390x844, 360x740 and 320x568, each at the normal text size and at 200% (Obsidian's own font size setting, 32 px), in the
-// light and the dark theme, it opens the made-up Tea course (the fixture "page-notes/Listen demo/Tea course.booklet.md" of test/fixtures.mjs) with its tones served from the vault, and for
+// light and the dark theme, it opens the made-up Tea course (the fixture "page-notes/Listen demo/Tea course.booklet.md" of the engine's test/fixtures.mjs) with its tones served from the vault, and for
 // every control 0.12.0 added or touched (the Allow list button; the allow card's buttons, boxes, write-in and Close; a media slot's Play
 // and Open in browser; a service slot's Play; the listen tick; Continue; the pager; the Now playing bar's Back to the page, Close and its
 // native player; the settings page's buttons and write-in) records its size and checks that

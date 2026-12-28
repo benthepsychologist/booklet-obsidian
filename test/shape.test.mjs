@@ -1,5 +1,5 @@
 /*
- * An answer of the wrong shape (src/core/shape.ts): the rule format 0.16 adds to SPEC section 8. An answer whose shape
+ * An answer of the wrong shape (booklet-engine/engine/core/shape.ts): the rule format 0.16 adds to SPEC section 8. An answer whose shape
  * is not its kind's is kept as written, and its question is drawn read-only with a notice. A corpus of such answers,
  * one or more for every kind and widget the plugin draws, is put in a once-answered activity's answers, in a repeat
  * activity's draft and in its kept entries; opening the note, answering another question, Finalize and a change made

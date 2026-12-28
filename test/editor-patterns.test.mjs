@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { core, LINTER, py, pythonAvailable } from "./helpers.mjs";
 
 const { LP, PORTED, LINTER_TABLES, pyRegExp } = core;
-const skip = pythonAvailable() ? false : "the linter (BOOKLET_REPO) or python3 is not here";
+const skip = pythonAvailable() ? false : "the linter or python3 is not here";
 
 const LINES = [
 	"> [!choice|q1 open menu:m] Pick one",

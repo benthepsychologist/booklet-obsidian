@@ -1,4 +1,4 @@
-// Checks 29 to 32, 61, 62 and 63 of plugin-check.js: the 0.9.0 dashboards, in the real app. The note is the fixture "page-notes/Garden dashboards.booklet.md" of test/fixtures.mjs (made up),
+// Checks 29 to 32, 61, 62 and 63 of plugin-check.js: the 0.9.0 dashboards, in the real app. The note is the fixture "page-notes/Garden dashboards.booklet.md" of the engine's test/fixtures.mjs (made up),
 // copied into each check's own copy of the vault:
 //   29 charts (bars and a line, the numbers fold, the readout and the arrow keys),
 //   30 data blocks and the kept days in every view (icons, links, pills, a nested list, tiles of an each-pick, the empty words),
@@ -386,7 +386,7 @@ module.exports = function dashboardChecks(env) {
 
   /* ================= CHECK 61 ================= */
   // Dashboards slice 1 (format 0.19): rows that open, and data files read through the vault. The made-up orchard example and a made-up
-  // garden dashboard of 462 rows at every depth (the "dashboards/" fixtures of test/fixtures.mjs, test/dashboard-fixture.mjs) are put into the check's own copy of the vault with
+  // garden dashboard of 462 rows at every depth (the "dashboards/" fixtures of the engine's test/fixtures.mjs, test/dashboard-fixture.mjs) are put into the check's own copy of the vault with
   // their .json files beside them; the JSON is then changed from outside the app, as a program that writes it would.
   async function check61() {
     const c = new Check(61, "0.19 rows that open and data files, in the real app: a .json file beside the note read through the vault; a row opened by a real click, Enter and Space, drawn when it opens; Open all, Close all, a search and a sort keeping what the reader opened; print opens everything and folds back; the file changed outside the app is read again on return, keeping open rows and scroll; a file that goes missing leaves the rows on screen, and comes back with its rows; the disclosures named in the accessibility tree; nothing written to the note");

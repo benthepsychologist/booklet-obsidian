@@ -31,7 +31,7 @@ import {
 	type DesignNode,
 	type Question,
 	type Slot,
-} from "./core";
+} from "booklet-engine";
 import { drawArt, drawIcon, artOf, type Art } from "./design-picture";
 import { drawInertQuery, drawInertQuestion, drawInertReading, renderWords, type FoundQuery, type InertOptions } from "./design-sample";
 import { uin, ui } from "./design-text";

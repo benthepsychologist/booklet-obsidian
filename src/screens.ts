@@ -5,8 +5,8 @@
  * The view decides what a press does: this file only draws, and calls back.
  */
 import { setIcon } from "obsidian";
-import { inlineMd, linkless, plainText, type Place } from "./core";
-import { BOOKLET_ICONS } from "./booklet-icons";
+import { inlineMd, linkless, plainText, type Place } from "booklet-engine";
+import { BOOKLET_ICONS } from "booklet-engine/booklet-icons";
 import { drawSpot, spotFor } from "./spots";
 
 /** What these parts need from the view. */

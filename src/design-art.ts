@@ -370,7 +370,7 @@ function callout(kind: string): Art {
 const CALLOUT_KINDS: readonly string[] = ["tip", "note", "warning", "example", "hint", "solution", "law", "diff", "opinion", "question", "quote", "citation"];
 
 // ---------------------------------------------------------------------------------------------------------------------------
-// The table: one entry for each file in pieces/
+// The table: one entry for each file in the engine's pieces/
 // ---------------------------------------------------------------------------------------------------------------------------
 
 const ART: Readonly<Record<string, Art>> = {
@@ -441,7 +441,7 @@ const ART: Readonly<Record<string, Art>> = {
 	"Data - figure (diagram).md": icon("route", "data"),
 };
 
-/** Every piece file that has art, for the test that holds this table against pieces/. */
+/** Every piece file that has art, for the test that holds this table against the engine's pieces/. */
 export const ART_FILES: readonly string[] = Object.keys(ART);
 
 // ---------------------------------------------------------------------------------------------------------------------------
@@ -473,8 +473,8 @@ const GROUP_FALLBACK: Readonly<Record<string, { icon: string; tone: Tone }>> = {
 const GENERIC: { icon: string; tone: Tone } = { icon: "shapes", tone: "structure" };
 
 /**
- * The art of a piece. A piece in the table (every file in pieces/) has the picture drawn for it. A piece that is not in the table
- * (a file added to pieces/ before its picture is drawn) is looked up by what it holds: a reading piece holding a known callout is
+ * The art of a piece. A piece in the table (every file in the engine's pieces/) has the picture drawn for it. A piece that is not in the table
+ * (a file added to the engine's pieces/ before its picture is drawn) is looked up by what it holds: a reading piece holding a known callout is
  * drawn as that callout, a view piece holding a known view gets that view's icon; anything else falls back to a generic icon for its
  * group. It never throws.
  */

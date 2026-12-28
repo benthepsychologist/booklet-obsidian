@@ -7,7 +7,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "./dom.mjs";
 import { core, sleep } from "./helpers.mjs";
-import { HELD } from "./editor-fixture.mjs";
+import { HELD } from "booklet-engine/test/editor-fixture.mjs";
 
 const { BLIND, readerRefuses, parseBooklet } = core;
 const { writeNote } = await import("./.build/view.mjs");

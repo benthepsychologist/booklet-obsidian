@@ -8,7 +8,7 @@
  *   drawTroubles  the two lists the beta drew in its side panel: lines the reader cannot read, and kept data that matches nothing now, each
  *                 entry going to its block
  */
-import { LEVEL_ICONS, iconNamesOf, nameOf, type DesignNode, type NavEntry, type Trouble } from "./core";
+import { LEVEL_ICONS, iconNamesOf, nameOf, type DesignNode, type NavEntry, type Trouble } from "booklet-engine";
 import { drawIcon } from "./design-picture";
 import { ui } from "./design-text";
 import { kindName } from "./design-words";

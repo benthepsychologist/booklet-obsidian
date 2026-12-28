@@ -9,7 +9,7 @@
  * by controls: the box says what it is, and the button opens the block's own Markdown.
  */
 import { Setting } from "obsidian";
-import { addMedia, holdsMedia, mediaIn, mediaKindOf, readParts, widgetBlocksFor, writeMedia, type WidgetRef } from "./core";
+import { addMedia, holdsMedia, mediaIn, mediaKindOf, readParts, widgetBlocksFor, writeMedia, type WidgetRef } from "booklet-engine";
 import type { Made, RowsIO } from "./design-rows";
 import { ui } from "./design-text";
 import { quietNames } from "./design-words";

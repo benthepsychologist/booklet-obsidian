@@ -6,7 +6,7 @@
 //   before: ... --vault /workspace/booklet-wt/c102/test-vault --tag before --out <dir>      (the build in that worktree's test-vault copy)
 //   then:   ... --tag after --compare <dir>/before-sort-button.json    (prints every value that differs; a difference is not a FAIL)
 // Not part of plugin-check.js. One Obsidian at a time, on a scratch config and a vault of the plugin's files and the made-up note
-// "Garden dashboards.booklet.md" (a fixture of test/fixtures.mjs), whose screen "data" has a table of twelve rows, so every heading of it is a sort button.
+// "Garden dashboards.booklet.md" (a fixture of the engine's test/fixtures.mjs), whose screen "data" has a table of twelve rows, so every heading of it is a sort button.
 // (E2E_PORT_RANGE="9341-9349" keeps the debugging port inside a range of your own; drive.js reads it.)
 //
 // What it does. For two windows, 1280x800 (desktop) and 390x844 (Obsidian's phone mode, as dashboard-checks.js does it), and for the light
@@ -32,7 +32,7 @@ if (!opt.out || (!opt.obsidian && !dry)) { console.error("needs --obsidian <bina
 const SRC_VAULT = path.resolve(opt.vault), OUT = path.resolve(opt.out);
 const REPO = path.join(__dirname, "..");
 const NOTE = "Garden dashboards.booklet.md";
-const NOTE_FIXTURE = "page-notes/" + NOTE;   // a fixture of test/fixtures.mjs, written into the session's vault
+const NOTE_FIXTURE = "page-notes/" + NOTE;   // a fixture of the engine's test/fixtures.mjs, written into the session's vault
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const say = (...a) => console.log(...a);
 const manifestOf = () => { try { return JSON.parse(fs.readFileSync(path.join(SRC_VAULT, ".obsidian", "plugins", "booklet", "manifest.json"), "utf8")); } catch (e) { return {}; } };
@@ -64,7 +64,7 @@ function compare(before, after) {
 }
 
 if (dry) {
-  const need = [...["main.js", "manifest.json", "styles.css"].map(f => path.join(SRC_VAULT, ".obsidian", "plugins", "booklet", f)), path.join(REPO, "test", "fixtures.mjs")];
+  const need = [...["main.js", "manifest.json", "styles.css"].map(f => path.join(SRC_VAULT, ".obsidian", "plugins", "booklet", f)), path.join(REPO, "node_modules", "booklet-engine", "engine", "test", "fixtures.mjs")];
   let bad = 0;
   for (const f of need) { const ok = fs.existsSync(f); if (!ok) bad++; say((ok ? "ok   " : "MISSING ") + f); }
   say("plugin in the vault: " + (manifestOf().version || "(unreadable manifest)"));

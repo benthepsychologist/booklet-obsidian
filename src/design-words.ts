@@ -3,7 +3,7 @@
  * words of a block's own text (for the "After ..." line of a place, a card's one-line description and the breadcrumb). Every string goes
  * through ui() (core/design-strings.ts); nothing here draws.
  */
-import { blockLines, levelOf, nameOf, type DesignKey, type DesignNode, type DesignKind, type Level } from "./core";
+import { blockLines, levelOf, nameOf, type DesignKey, type DesignNode, type DesignKind, type Level } from "booklet-engine";
 import { ui } from "./design-text";
 
 export const LEVEL_KEY: Readonly<Record<Level, DesignKey>> = {

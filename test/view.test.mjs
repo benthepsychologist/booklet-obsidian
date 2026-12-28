@@ -10,7 +10,7 @@ import { openView, press, typeInto, window as w, until } from "./dom.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { core, norm, sleep } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 
 const NOTE = fixtures.EVERY_KIND;
 

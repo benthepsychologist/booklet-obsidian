@@ -6,9 +6,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { core } from "./helpers.mjs";
+import { join } from "node:path";
+import { BOOKLET, core } from "./helpers.mjs";
 
-const vectors = JSON.parse(readFileSync(new URL("./id-vectors.json", import.meta.url), "utf8"));
+const vectors = JSON.parse(readFileSync(join(BOOKLET, "test", "id-vectors.json"), "utf8"));
 const bytes = (uuid) => (uuid.replace(/-/g, "").match(/../g) ?? []).map((h) => parseInt(h, 16));
 
 test("the vectors file is the shape this test reads", () => {

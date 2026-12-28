@@ -6,23 +6,22 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import * as core from "./.build/core.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 
 export { core };
 
-/*
- * Where the corpus lives. These paths exist on the box the plugin was built on; anywhere else, set the
- * environment variables (or leave them unset, and the tests that need them are skipped with a message):
- *   BOOKLET_REPO       a checkout of the booklet format repository (default /workspace/booklet)
- *   BOOKLET_EXAMPLES   its examples folder (default $BOOKLET_REPO/examples)
- *   BOOKLET_LINTER     its reference linter (default $BOOKLET_REPO/lint-booklet.py)
- *   BOOKLET_STARTERS   a folder of kit starter booklets (no default: those notes are skipped when it is not set)
- */
-export const BOOKLET = process.env.BOOKLET_REPO || "/workspace/booklet";
-export const EXAMPLES = process.env.BOOKLET_EXAMPLES || join(BOOKLET, "examples");
-export const LINTER = process.env.BOOKLET_LINTER || join(BOOKLET, "lint-booklet.py");
-export const STARTERS = process.env.BOOKLET_STARTERS || "";
 export const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
+
+/*
+ * The corpus is the installed engine's: booklet-engine is the booklet repository at the commit package.json names, so its
+ * examples, linter and shared cases are that commit's. BOOKLET_STARTERS may name a folder of kit starter booklets; with
+ * none set, those notes are skipped with a message.
+ */
+export const BOOKLET = join(ROOT, "node_modules", "booklet-engine");
+export const ENGINE = join(BOOKLET, "engine");
+export const EXAMPLES = join(BOOKLET, "examples");
+export const LINTER = join(BOOKLET, "lint-booklet.py");
+export const STARTERS = process.env.BOOKLET_STARTERS || "";
 
 /** The sampler booklet the navigation tests open (made-up; see test/fixtures.mjs). */
 export const SKETCH = fixtures.SKETCH;
@@ -141,10 +140,10 @@ export const pythonAvailable = () => {
 	return !r.error && r.status === 0 && existsSync(LINTER);
 };
 
-/** The external folders the corpus test reads, and whether each is there. The fixtures (test/fixtures.mjs) are always read too. */
+/** The external folders the corpus test reads, and whether each is there. The fixtures (booklet-engine/engine/test/fixtures.mjs) are always read too. */
 export function corpusDirs() {
 	return [
-		{ name: "booklet examples (BOOKLET_EXAMPLES)", dir: EXAMPLES, filter: (f) => f.endsWith(".booklet.md"), external: true },
+		{ name: "booklet examples", dir: EXAMPLES, filter: (f) => f.endsWith(".booklet.md"), external: true },
 		{ name: "kit starters (BOOKLET_STARTERS)", dir: STARTERS, filter: (f) => f.endsWith(".md"), external: true },
 	].map((d) => ({ ...d, present: existsSync(d.dir) }));
 }
@@ -243,6 +242,4 @@ export function py(code, args = []) {
 	return JSON.parse(r.stdout);
 }
 
-/** A made-up booklet at the current format, front matter and all, around `body`. */
-export const bookletAround = (body, id = "made-up") =>
-	`---\nbooklet: "${core.FORMAT_VERSION}"\nid: local/${id}\ntitle: A made-up booklet\nlang: en\nversion: "0.1"\n---\n\n${body}`;
+export { bookletAround } from "booklet-engine/test/around.mjs";

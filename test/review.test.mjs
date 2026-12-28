@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SKETCH, assertOutsideUnchanged, core, norm } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 import { pane } from "./pane.mjs";
 
 const { drawMarks, keepStepsOne, loadStepsOne, moveHeld, keepHeld, loadHeld } = await import("./.build/screens.mjs");

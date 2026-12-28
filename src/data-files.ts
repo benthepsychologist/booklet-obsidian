@@ -7,7 +7,7 @@
  * vault says it changed and when the pane comes back into view, and only a file whose size or time changed is read again. Whatever the
  * reader has open or scrolled is the view's (query-controls.ts); this holds the files.
  */
-import { DATA_FILE_MAX, DATA_WORDS, utf8Length, dataMerge, dataRead, dataVaultPath, type ApplyResult, type ApplyWhy, type DataBlock, type DataFileError, type DataFound, type DataRows } from "./core";
+import { DATA_FILE_MAX, DATA_WORDS, utf8Length, dataMerge, dataRead, dataVaultPath, type ApplyResult, type ApplyWhy, type DataBlock, type DataFileError, type DataFound, type DataRows } from "booklet-engine";
 
 /** The part of Obsidian's file adapter this reads with (a `.json` file need not be in the vault's index, so the adapter and not a TFile). */
 export interface DataAdapter {

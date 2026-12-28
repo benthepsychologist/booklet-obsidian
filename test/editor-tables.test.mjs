@@ -1,7 +1,7 @@
 /*
  * The panel is built from the linter's own tables and from pieces/, and nothing in it names a kind by hand. These tests hold the
  * generated files to their sources: the committed tables must equal what the linter says now, the committed pieces must equal the
- * folder, the plugin's own hand-written copies of the tables (lines.ts, booklet-icons.ts) must agree with the linter, and every kind
+ * folder, the engine's hand-written copies of the tables (lines.ts, booklet-icons.ts) must agree with the linter, and every kind
  * and every view the linter defines must have a piece to place. A change to the format that adds a kind makes this file fail until a
  * piece is written for it.
  */
@@ -10,11 +10,11 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { core, LINTER, ROOT, py, pythonAvailable } from "./helpers.mjs";
+import { core, ENGINE, LINTER, py, pythonAvailable } from "./helpers.mjs";
 import { BOOKLET_ICONS } from "./.build/screens.mjs";
 
 const { LINTER_TABLES, PIECES, PIECE_GROUPS, KIND_SETTINGS, NO_ID_KINDS, QUERY_VIEWS, FORMAT_VERSION } = core;
-const skip = pythonAvailable() ? false : "the linter (BOOKLET_REPO) or python3 is not here";
+const skip = pythonAvailable() ? false : "the linter or python3 is not here";
 
 // the linter's tables, read a second way: not by the generator's snippet but by one written here
 const LINTER_NOW = () =>
@@ -44,7 +44,7 @@ test("the generated linter tables are the linter's tables, in the linter's order
 });
 
 test("the generator, run with --check, finds nothing stale", { skip }, () => {
-	const r = spawnSync("node", [join(ROOT, "scripts", "make-editor-tables.mjs"), "--check"], { encoding: "utf8" });
+	const r = spawnSync("node", [join(ENGINE, "scripts", "make-editor-tables.mjs"), "--check"], { encoding: "utf8" });
 	assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
@@ -61,7 +61,7 @@ test("the plugin's own hand-written tables agree with the linter's", { skip }, (
 });
 
 test("every piece in the generated table is a file in pieces/, as written, and every file is a piece", () => {
-	const dir = join(ROOT, "pieces");
+	const dir = join(ENGINE, "pieces");
 	const files = readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
 	assert.deepEqual(PIECES.map((p) => p.file), files);
 	for (const p of PIECES) assert.equal(p.text, readFileSync(join(dir, p.file), "utf8"), p.file);

@@ -8,8 +8,8 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { core, EXAMPLES } from "./helpers.mjs";
-import { fixtureFiles } from "./fixtures.mjs";
-import { ALL, BARE, FULL, IMPLICIT, ONE_ACTIVITY, PAGES_ONLY, UNREAD, lineOf } from "./design-fixtures.mjs";
+import { fixtureFiles } from "booklet-engine/test/fixtures.mjs";
+import { ALL, BARE, FULL, IMPLICIT, ONE_ACTIVITY, PAGES_ONLY, UNREAD, lineOf } from "booklet-engine/test/design-fixtures.mjs";
 
 const { parseDesign, walkDesign, checkDesign, reassemble, designOutline, moduleTabOf, pageTree, ownRanges, scan, PIECES } = core;
 

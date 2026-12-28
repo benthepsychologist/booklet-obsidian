@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openView, typeInto, window as w, until } from "./dom.mjs";
 import { core, norm, sleep } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 
 const NOTE = fixtures.EVERY_KIND;
 const open = () => {

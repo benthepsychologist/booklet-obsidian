@@ -1,5 +1,5 @@
 /*
- * Runs test/design-shared-cases.json: text in, expected out, with nothing from the tree's own types in the file, so another
+ * Runs booklet-engine/engine/test/design-shared-cases.json: text in, expected out, with nothing from the tree's own types in the file, so another
  * implementation of the Design view can run the same file. A node is picked by the 0-based line it starts on (the first node in
  * reading order that does, never the implicit activity of a note with no activity line), a position by the 0-based line it sits above,
  * a piece by its file name in the pieces table (or inline as { file, text }).
@@ -7,10 +7,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { core } from "./helpers.mjs";
+import { join } from "node:path";
+import { core, ENGINE } from "./helpers.mjs";
 
 const { parseDesign, walkDesign, designOutline, legalKinds, positionAtLine, insertPiece, deleteBlock, moveBlock, changeLines, PIECES } = core;
-const shared = JSON.parse(readFileSync(new URL("./design-shared-cases.json", import.meta.url), "utf8"));
+const shared = JSON.parse(readFileSync(join(ENGINE, "test", "design-shared-cases.json"), "utf8"));
 
 const impactWords = (r) => r.impact.map((i) => `${i.what}: ${i.entries} entries, ${i.answers} answers, ${i.rows} rows`);
 

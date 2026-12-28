@@ -221,7 +221,7 @@ A spade, a fork and a trowel are enough.
     return blocks ? t + `\n%%\n> [!records] App record — do not edit below this line\n\n${blocks}%%\n` : t;
   }
   function iconNames() {
-    const src = fs.readFileSync(path.join(__dirname, "..", "src", "booklet-icons.ts"), "utf8");
+    const src = fs.readFileSync(path.join(__dirname, "..", "node_modules", "booklet-engine", "engine", "booklet-icons.ts"), "utf8");
     return [...src.matchAll(/^\t"([a-z0-9-]+)",$/gm)].map(m => m[1]);
   }
   function iconsNote(names) {
@@ -489,7 +489,7 @@ A spade, a fork and a trowel are enough.
     const c = new Check(21, "icons: every one of Booklet's 161 names draws by its lucide- id, on a card and by Obsidian's own setIcon; a name that draws nothing is caught");
     await withApp("c21", async (o, vault) => {
       const names = iconNames();
-      c.ok(names.length === 161, "src/booklet-icons.ts lists " + names.length + " names");
+      c.ok(names.length === 161, "the engine's booklet-icons.ts lists " + names.length + " names");
       put(vault, "All icons.booklet.md", iconsNote(names));
       await ready(o, "All icons.booklet.md");
       const cards = await o.evaluate(sel => [...document.querySelector(sel).querySelectorAll(".booklet-cardrow")].map(r => ({ title: (r.querySelector(".booklet-cardtitle-words") || {}).textContent, shapes: r.querySelectorAll(".booklet-pic svg *").length })), BOOK);

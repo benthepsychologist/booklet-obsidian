@@ -9,7 +9,7 @@
  * `of:`) is listed in the picker as what it is, "kept as written", and is changed only when the person chooses something else.
  */
 import { Setting } from "obsidian";
-import { applyFormChange, copyChoices, copyItems, editCopyOf, entriesState, foldOfLine, formOfLine, parentChoices, parentProblem, setFold, tabChoices, tabProblem, type CopyChoice, type DesignNode, type FormChange } from "./core";
+import { applyFormChange, copyChoices, copyItems, editCopyOf, entriesState, foldOfLine, formOfLine, parentChoices, parentProblem, setFold, tabChoices, tabProblem, type CopyChoice, type DesignNode, type FormChange } from "booklet-engine";
 import type { Made } from "./design-rows";
 import { drawIcon } from "./design-picture";
 import { ui } from "./design-text";

@@ -70,7 +70,7 @@ import {
 	type Question,
 	type Slot,
 	type Trouble,
-} from "./core";
+} from "booklet-engine";
 import { askDesign } from "./design-modals";
 import { windowGone } from "./window-gone";
 import { drawPage, paintSlot, whereWords, type DrawnPage, type PageCtx, type SlotMode } from "./design-canvas-draw";

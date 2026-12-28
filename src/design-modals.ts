@@ -4,7 +4,7 @@
  * settles when the dialog closes (Escape and a click outside are no).
  */
 import { Modal, type App } from "obsidian";
-import { impactWords, type Impact } from "./core";
+import { impactWords, type Impact } from "booklet-engine";
 import { ui } from "./design-text";
 
 export interface Ask {

@@ -8,11 +8,11 @@
  *               then the piece's title selected.
  */
 import { Notice, type App, type Editor } from "obsidian";
-import { minimalChange } from "./core/editor-actions";
-import { impactOf, readerRefuses } from "./core/editor-guard";
-import type { Piece } from "./core/editor-pieces";
-import { applyPlan, planInsert, type InsertPlan } from "./core/editor-place";
-import { isBookletText, scan } from "./core/editor-scan";
+import { minimalChange } from "booklet-engine/editor-actions";
+import { impactOf, readerRefuses } from "booklet-engine/editor-guard";
+import type { Piece } from "booklet-engine/editor-pieces";
+import { applyPlan, planInsert, type InsertPlan } from "booklet-engine/editor-place";
+import { isBookletText, scan } from "booklet-engine/editor-scan";
 import { askToChange } from "./editor-modals";
 
 /**

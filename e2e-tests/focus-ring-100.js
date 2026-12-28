@@ -25,7 +25,7 @@ const consoleReport = [], sessions = [];
 const env = { launch, opt: { obsidian: opt.obsidian }, WORK, consoleReport, sessions, SRC_VAULT, SHOTS: OUT, BOOK };
 const { withMedia } = require("./media-lib")(env);
 
-// the made-up notes are the fixtures of test/fixtures.mjs (loaded at the start of the run), the tone a file in test/page-notes
+// the made-up notes are the fixtures of the engine's test/fixtures.mjs (loaded at the start of the run), the tone a file in test/page-notes
 const NOTES = () => ({
   "Every kind.booklet.md": fixtureVault.text("Every kind.booklet.md"),
   "Keyboard walk.booklet.md": fixtureVault.text("page-notes/Keyboard walk.booklet.md"),

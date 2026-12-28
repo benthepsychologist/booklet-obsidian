@@ -7,10 +7,14 @@ Booklet: the source is src/ in github.com/benthepsychologist/booklet-obsidian.
 */
 `;
 
+// esbuild reads no tsconfig for an installed package, and the engine ships as TypeScript: these are the settings it and src/ compile under.
+export const tsconfigRaw = { compilerOptions: { target: "ES2021", useDefineForClassFields: false, strict: true } };
+
 export function pluginOptions(prod) {
 	return {
 		banner: { js: banner },
 		entryPoints: ["src/main.ts"],
+		tsconfigRaw,
 		bundle: true,
 		external: [
 			"obsidian",

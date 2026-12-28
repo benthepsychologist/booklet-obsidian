@@ -9,7 +9,7 @@
 import { window as w, click, words, testApp } from "./dom.mjs";
 import assert from "node:assert/strict";
 import { core } from "./helpers.mjs";
-import { lineOf, FULL } from "./design-fixtures.mjs";
+import { lineOf, FULL } from "booklet-engine/test/design-fixtures.mjs";
 import { MarkdownView } from "./obsidian-stub.mjs";
 
 const { DesignView } = await import("./.build/view.mjs");

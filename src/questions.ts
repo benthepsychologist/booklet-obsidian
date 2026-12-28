@@ -14,7 +14,7 @@
  * drawn by engines.ts.
  */
 import { setIcon } from "obsidian";
-import { answeredOf, askedOfRows, earlierLines, earlierOptions, holdsSomething, plainWords, sameWords, type Activity, type AnswerValue, type Entry, type PickValue, type Question } from "./core";
+import { answeredOf, askedOfRows, earlierLines, earlierOptions, holdsSomething, plainWords, sameWords, type Activity, type AnswerValue, type Entry, type PickValue, type Question } from "booklet-engine";
 import { drawEach } from "./each-question";
 import { drawWidget } from "./engines";
 import { drawListen, type Listens } from "./listen-view";

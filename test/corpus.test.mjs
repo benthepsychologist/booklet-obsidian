@@ -1,5 +1,5 @@
 /*
- * Over every example in the booklet repository, every kit starter and every made-up fixture note (test/fixtures.mjs), as the
+ * Over every example in the booklet repository, every kit starter and every made-up fixture note (booklet-engine/engine/test/fixtures.mjs), as the
  * reader would use them:
  *   answer   every question of the common kinds (a matrix, and a choice or a multi whose options come from a
  *            shared menu, among them; each of them also asked for each pick of another), and every widget the plugin draws (a grid-select: an item pressed
@@ -32,12 +32,12 @@ const rm = (text, scope, id, at, ts, expect) => {
 	return core.removeEntry(text, scope, id, at, ts, expect);
 };
 
-// the external corpus exists only on the box the plugin was built on: a folder that is not there is skipped, not failed
+// an external folder that is not there is skipped, not failed
 for (const d of corpusDirs())
 	if (d.external && !d.present) test(`corpus: ${d.name}`, { skip: `not found at ${d.dir}; set the environment variable to run these files` }, () => {});
 
 const canLint = pythonAvailable();
-if (!canLint) test("corpus: the linter reads every file", { skip: "python3 or the linter (BOOKLET_LINTER) is not available" }, () => {});
+if (!canLint) test("corpus: the linter reads every file", { skip: "python3 or the linter is not available" }, () => {});
 
 const TEXT_ANSWER = 'A made-up answer, with "quotes", a backslash \\ and %% in it';
 /** A lines answer as the view (and the reference renderer) stores it: every field, the empty one at the end included. */

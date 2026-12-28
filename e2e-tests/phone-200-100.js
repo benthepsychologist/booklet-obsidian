@@ -19,7 +19,7 @@ const say = (...a) => console.log(...a);
 let pass = 0, fail = 0;
 const fact = (ok, text) => { ok ? pass++ : fail++; say((ok ? "PASS " : "FAIL ") + text); };
 
-const WALK = fixtureVault.asset("Screen reader walk");   // the tone; the note is a fixture of test/fixtures.mjs
+const WALK = fixtureVault.asset("Screen reader walk");   // the tone; the note is a fixture of the engine's test/fixtures.mjs
 const NOTE = "Screen reader walk.booklet.md";
 
 // in the page: the card's footer against what lies under it, and the callout against its box and the window

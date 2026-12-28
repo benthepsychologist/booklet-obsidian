@@ -1,7 +1,7 @@
 // Plugin check: drives the "Booklet" plugin in a real Obsidian and checks what it does.
 //   PLAYWRIGHT=<node_modules path> node plugin-check.js --obsidian <obsidian binary> --vault <test-vault> --out <dir> [--only 1,3] [--lint <lint-booklet.py>]
 // It NEVER touches --vault (the repository's test-vault, which holds only the built plugin): the made-up notes are written from
-// test/fixtures.mjs into a source vault under <out>/work-<time>/, and every check works on its own fresh copy of that and its own
+// the engine's test/fixtures.mjs into a source vault under <out>/work-<time>/, and every check works on its own fresh copy of that and its own
 // scratch config folder, both under <out>/work-<time>/. Prints one PASS/FAIL line per check (with the evidence under it) and exits 1 on any FAIL.
 // Checks 1 to 15 are in this file; 16 to 23, 27 and 28 in nav-checks.js; 24 in study-checks.js; 25 in reading-checks.js; 26 in
 // leftovers-checks.js; 29 to 32, 61 (0.19, rows that open and data files), 62 (0.19, acts on rows) and 63 (0.20, adding and removing rows) in dashboard-checks.js; 64 to 102 (1.6.0 and the stage 3, 4 and 5 candidates, the Design view) in design-checks.js; 33 in pictures-checks.js; 34 in note-link-checks.js; 35 to 41 in
@@ -16,8 +16,8 @@ const argv = process.argv.slice(2), opt = {};
 for (let i = 0; i < argv.length; i++) if (argv[i].startsWith("--")) opt[argv[i].slice(2)] = argv[++i];
 opt.obsidian = opt.obsidian || process.env.OBSIDIAN; opt.vault = opt.vault || process.env.VAULT;
 if (!opt.obsidian || !opt.vault || !opt.out) { console.error("need --obsidian, --vault (the repository's test-vault) and --out"); process.exit(2); }
-// the reference linter: --lint, else BOOKLET_LINTER, else lint-booklet.py in the format repository (BOOKLET_REPO, default /workspace/booklet)
-const LINT = opt.lint || process.env.BOOKLET_LINTER || path.join(process.env.BOOKLET_REPO || "/workspace/booklet", "lint-booklet.py");
+// the reference linter: --lint, else BOOKLET_LINTER, else lint-booklet.py of the installed engine
+const LINT = opt.lint || process.env.BOOKLET_LINTER || path.join(__dirname, "..", "node_modules", "booklet-engine", "lint-booklet.py");
 // check 10 reads the console over every check that ran, so it runs last whatever order is asked for
 const only = (opt.only ? opt.only.split(",").map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 46, 47, 10]).sort((a, b) => (a === 10) - (b === 10));
 // checks 35 to 41 (0.11.0, data safety; safety-checks.js) and 42 to 45 (access-checks.js) join the default list, just before check 10
@@ -88,7 +88,7 @@ async function waitFile(o, rel, timeout = 8000) {   // some root leaf shows that
 const BOOK = ".workspace-leaf-content[data-type='booklet']";
 const MD = ".workspace-leaf-content[data-type='markdown']";
 const read = (vault, rel) => fs.readFileSync(path.join(vault, rel), "utf8");
-// The errors the linter is expected to report on a made-up note of test/fixtures.mjs, by its file name, and no others: none on any of them
+// The errors the linter is expected to report on a made-up note of the engine's test/fixtures.mjs, by its file name, and no others: none on any of them
 // with the format 0.18 linter (the check-in note's each:, earlier: and blue and purple cells are format 0.16's).
 // test/helpers.mjs keeps the same list.
 const EXPECTED_LINT = {};

@@ -10,7 +10,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openView, testApp, click, until, words, window as w } from "./dom.mjs";
 import { core, fence, fm } from "./helpers.mjs";
-import * as fixtures from "./fixtures.mjs";
+import * as fixtures from "booklet-engine/test/fixtures.mjs";
 import * as fixture from "./dashboard-fixture.mjs";
 
 process.env.TZ = "UTC";

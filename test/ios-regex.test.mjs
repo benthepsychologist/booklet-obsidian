@@ -7,12 +7,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { core, ROOT } from "./helpers.mjs";
+import { core, ENGINE, ROOT } from "./helpers.mjs";
 
 const sources = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? sources(join(dir, e.name)) : e.name.endsWith(".ts") ? [join(dir, e.name)] : []));
 
 test("no source file of the plugin holds a lookbehind", () => {
-	const bad = sources(join(ROOT, "src")).filter((f) => /\(\?<[=!]/.test(readFileSync(f, "utf8")));
+	const shipped = [...sources(join(ROOT, "src")), ...sources(join(ENGINE, "core")), join(ENGINE, "booklet-icons.ts")];
+	const bad = shipped.filter((f) => /\(\?<[=!]/.test(readFileSync(f, "utf8")));
 	assert.deepEqual(bad, []);
 });
 

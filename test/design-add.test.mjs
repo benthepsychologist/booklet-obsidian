@@ -10,7 +10,7 @@ import { window as w, click, words } from "./dom.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { bookletAround, core } from "./helpers.mjs";
-import { FULL, BARE, ALL } from "./design-fixtures.mjs";
+import { FULL, BARE, ALL } from "booklet-engine/test/design-fixtures.mjs";
 import { openDesign, observerCount, doc } from "./design-harness.mjs";
 
 const { BookletPlugin, isEditable } = await import("./.build/view.mjs");

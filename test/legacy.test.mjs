@@ -9,7 +9,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EXTRA, drawnHash, modelOf, placesOf } from "./legacy-structure.mjs";
-import { vaultNotes } from "./fixtures.mjs";
+import { vaultNotes } from "booklet-engine/test/fixtures.mjs";
 
 const golden = JSON.parse(readFileSync(new URL("./legacy-golden.json", import.meta.url), "utf8"));
 const notes = { ...vaultNotes(), ...Object.fromEntries(Object.entries(EXTRA).map(([k, v]) => [`${k} (made up here)`, v])) };

@@ -5,7 +5,7 @@
  * through the allow card; "once" plays that one piece and keeps nothing.
  */
 import type { Component } from "obsidian";
-import { SLOT_CLOSE, SLOT_OPEN, type MediaSlot } from "./core";
+import { SLOT_CLOSE, SLOT_OPEN, type MediaSlot } from "booklet-engine";
 
 type Playable = Extract<MediaSlot, { type: "media" | "service" }>;
 

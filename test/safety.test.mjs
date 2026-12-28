@@ -45,12 +45,12 @@ test("src/: no innerHTML, outerHTML or insertAdjacentHTML, and no inline styles"
 	}
 });
 
-test("src/: imports only obsidian, monkey-around and its own files; src/core/ imports nothing but itself", () => {
+test("src/: imports only obsidian, monkey-around, the engine and its own files", () => {
 	for (const f of filesUnder(join(ROOT, "src"), ".ts")) {
 		const src = readFileSync(f, "utf8");
 		for (const s of specifiers(src)) {
 			assert.ok(!NODE_MODULES.has(s), `${relative(ROOT, f)} imports the Node or Electron module "${s}"`);
-			const allowed = s.startsWith("./") || s.startsWith("../") || (!f.includes("/src/core/") && (s === "obsidian" || s === "monkey-around"));
+			const allowed = s.startsWith("./") || s.startsWith("../") || s === "obsidian" || s === "monkey-around" || s === "booklet-engine" || s.startsWith("booklet-engine/");
 			assert.ok(allowed, `${relative(ROOT, f)} imports "${s}"`);
 		}
 		assert.ok(!/\b(window\.)?require\s*\(/.test(src), `${relative(ROOT, f)} calls require`);

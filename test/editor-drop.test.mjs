@@ -7,7 +7,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "./dom.mjs";
 import { core, lint, pythonAvailable, sleep } from "./helpers.mjs";
-import { HELD } from "./editor-fixture.mjs";
+import { HELD } from "booklet-engine/test/editor-fixture.mjs";
 
 const { PIECES, FORMAT_VERSION } = core;
 const { dropPiece, allowDrop, carries, lineUnder, PIECE_MIME } = await import("./.build/view.mjs");
