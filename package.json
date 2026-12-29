@@ -27,7 +27,7 @@
 		"typescript-eslint": "8.72.1"
 	},
 	"dependencies": {
-		"booklet-engine": "github:benthepsychologist/booklet#77cd2234f5cc2a8037ed1c1bf3cba8b22fa676ed",
+		"booklet-engine": "github:benthepsychologist/booklet#536898def27f0cb92b854a5555b373784418d291",
 		"monkey-around": "3.0.0"
 	}
 }
