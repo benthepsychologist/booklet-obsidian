@@ -143,6 +143,7 @@ import { flipViewLook, resolveLook, type ViewLook } from "./look";
 import type { MediaAllows } from "./settings";
 import type { LeafMode } from "./switch";
 import { windowGone } from "./window-gone";
+import { drawRefusal } from "./refusal";
 
 export const VIEW_TYPE = "booklet";
 
@@ -1389,10 +1390,7 @@ export class BookletView extends LockedTextView implements QuestionHost, ScreenH
 
 		if (!book.ok) {
 			this.nav = null;
-			const box = page.createDiv({ cls: "booklet-refusal" });
-			box.createEl("p", { text: book.refusal ?? "This note cannot be opened as a booklet." });
-			const back = box.createEl("button", { text: "Show Markdown", cls: "mod-cta" });
-			back.addEventListener("click", () => void this.host.setMode(this.leaf, "markdown"));
+			drawRefusal(page, book.refusal, () => void this.host.setMode(this.leaf, "markdown"));
 			return;
 		}
 

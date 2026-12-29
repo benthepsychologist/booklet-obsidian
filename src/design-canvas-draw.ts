@@ -340,6 +340,13 @@ function drawBar(box: HTMLElement, n: DesignNode, ctx: PageCtx, card: boolean): 
 	}
 }
 
+/** Says on a block or a card that the Booklet view does not draw it, with the reason its problems list gives. */
+function markNotDrawn(box: HTMLElement, n: DesignNode): void {
+	if (n.notDrawn === undefined) return;
+	box.addClass("is-notdrawn");
+	box.createDiv({ cls: "booklet-design-notdrawn", text: ui("card.notDrawn", { why: n.notDrawn }) });
+}
+
 function drawBlock(parent: HTMLElement, n: DesignNode, ctx: PageCtx, canvas: Canvas): HTMLElement {
 	const selected = canvas.focus === n;
 	const open = ctx.isOpen(n);
@@ -365,6 +372,7 @@ function drawBlock(parent: HTMLElement, n: DesignNode, ctx: PageCtx, canvas: Can
 	if (selected) box.createSpan({ cls: "booklet-design-chip", text: kindName(n) });
 	if (selected && !open) drawBar(box, n, ctx, false);
 	if (open) ctx.drawEditor(box, n);
+	markNotDrawn(box, n);
 
 	if (container) {
 		const head = box.createDiv({ cls: "booklet-design-group-head" });
@@ -433,6 +441,7 @@ function drawCard(parent: HTMLElement, n: DesignNode, ctx: PageCtx): void {
 	// an activity that keeps what the reader enters says `repeat` on its line
 	if (n.kind === "activity" && n.flags.includes("repeat")) chips.createSpan({ cls: ["booklet-design-chip-count", "is-keeps"], text: ui("card.keeps") });
 	if (!chips.childElementCount) chips.remove();
+	markNotDrawn(card, n);
 	drawBar(card, n, ctx, true);
 	const open = card.createEl("button", { cls: "booklet-design-card-open", text: ui("card.open"), attr: { type: "button", "aria-label": ui("card.open.label", { name }), "data-focus": `card:${n.kind}@${n.start}` } });
 	open.addEventListener("click", () => ctx.openCard(n));

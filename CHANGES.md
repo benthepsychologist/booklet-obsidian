@@ -4,6 +4,10 @@ This file lists what changed in each release of the plugin. It did not exist bef
 
 ## Unreleased
 
+- **A block that cannot be drawn says why, in both views.** A question with no options or anchors, or a text question with no id, is left out by the Booklet view and listed with its line and why; the Design view shows the same block marked *Not drawn*, with the same words. Its saved answer stays as written.
+- **A note with another format marker is refused by both views.** A `booklet:` marker that is not a 0.x version is refused by the Design view with the words the Booklet view uses, with a button back to Markdown; the Design view and the *Booklet blocks* panel offer no edits.
+- **Words out of bounds are not drawn and are reported.** Anything after a module's end line and before the next module, activity, data or records line is in no module and no activity: neither view draws it as content, the problems list names each line and the Design view marks it.
+- **A callout in an activity holds questions.** A `[!tip]`, `[!note]` or any other callout in an activity holds what a `[!group]` holds (questions, hints, queries), and their answers are saved. The Design view shows such a callout as one block. Outside every activity a callout holds Markdown only.
 - **The engine is in the Booklet repository.** What reads, models and edits a booklet without touching Obsidian, with the piece texts and the icon list, is `engine/` in `benthepsychologist/booklet`. The plugin installs it at one commit and builds it into `main.js`.
 - **Format 0.21.** The notice names format 0.21, and the front matter the plugin writes is marked `booklet: "0.21"`.
 
