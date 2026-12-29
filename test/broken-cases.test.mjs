@@ -47,11 +47,15 @@ async function booklet(text) {
 	return out;
 }
 
-/** What the Design view draws of `text`, over every page of its navigator: the marks on what is not drawn. */
+/** What the Design view draws of `text`, over every page of its navigator: the words of the marks on what is not drawn, one for each mark. */
 function design(text) {
 	const v = openDesign(text);
-	const marks = new Set();
-	const read = () => v.all(".booklet-design-notdrawn").forEach((m) => marks.add(words(m)));
+	const marks = new Map();
+	const read = () => v.all(".booklet-design-notdrawn").forEach((m) => {
+		const box = m.closest("[data-start]");
+		const nth = [...m.parentElement.children].indexOf(m);
+		marks.set(`${box?.getAttribute("data-start")} ${nth}`, words(m));
+	});
 	read();
 	const entries = v.navLabels().length;
 	for (let k = 0; k < entries; k++) {
@@ -61,7 +65,7 @@ function design(text) {
 	assert.equal(v.disk.writes, 0, "drawing writes nothing");
 	assert.equal(v.disk.text, text);
 	v.close();
-	return marks;
+	return [...marks.values()];
 }
 
 for (const c of cases) {
@@ -98,8 +102,11 @@ for (const c of cases) {
 		for (const word of c.absent ?? []) assert.ok(!read.words.includes(word), `"${word}" is drawn`);
 		for (const word of c.shown ?? []) assert.ok(read.words.includes(word), `"${word}" is not drawn`);
 		const marks = design(text);
-		for (const [, why] of c.notDrawn) assert.ok(marks.has(`Not drawn: ${why}`), `the Design view marks: ${why}`);
-		if (!c.notDrawn.length) assert.equal(marks.size, 0);
+		for (const [, why] of c.notDrawn) {
+			const of = (list) => list.filter((x) => x === why || x === `Not drawn: ${why}`).length;
+			assert.ok(of(marks) >= of(c.notDrawn.map((x) => x[1])), `the Design view marks each: ${why}`);
+		}
+		if (!c.notDrawn.length) assert.equal(marks.length, 0);
 	});
 
 	if (c.answers)

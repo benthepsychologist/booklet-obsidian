@@ -340,8 +340,9 @@ function drawBar(box: HTMLElement, n: DesignNode, ctx: PageCtx, card: boolean): 
 	}
 }
 
-/** Says on a block or a card that the Booklet view does not draw it, with the reason its problems list gives. */
+/** Says on a block or a card that the Booklet view does not draw it, or does not draw a block inside it, with the reason its problems list gives. */
 function markNotDrawn(box: HTMLElement, n: DesignNode): void {
+	for (const why of n.notDrawnInside ?? []) box.createDiv({ cls: "booklet-design-notdrawn", text: ui("card.notDrawn", { why }) });
 	if (n.notDrawn === undefined) return;
 	box.addClass("is-notdrawn");
 	box.createDiv({ cls: "booklet-design-notdrawn", text: ui("card.notDrawn", { why: n.notDrawn }) });
