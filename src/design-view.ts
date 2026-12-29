@@ -86,6 +86,7 @@ import { LockedTextView, writeThrough } from "./note-view";
 import { LOOKS, isLook, resolveDesignLook, type Look } from "./look";
 import { calloutColourIsTriplet } from "./reading";
 import type { LeafMode } from "./switch";
+import { drawRefusal } from "./refusal";
 
 export const DESIGN_VIEW_TYPE = "booklet-design";
 
@@ -632,6 +633,12 @@ export class DesignView extends LockedTextView {
 		const top = this.scrollEl?.scrollTop ?? 0;
 		this.drawPending = false;
 		// the open block's box is kept (the same elements), so a press that has begun on one of its controls is not lost to this drawing
+		// a note whose marker is not one of this format's is refused as the Booklet view refuses it: nothing of it is drawn to be changed
+		const read = parseDesign(this.text);
+		if (read.refusedMarker && isBookletText(this.text)) {
+			this.paintRefused(read.refusal ?? null);
+			return;
+		}
 		this.editor?.lift();
 		this.keepFocus(() => {
 			this.drop(true);
@@ -664,6 +671,8 @@ export class DesignView extends LockedTextView {
 			this.statusEl = main.createDiv({ cls: "booklet-design-status", attr: { role: "status", "aria-live": "polite", "aria-label": ui("status.label") } });
 			this.showStatus(this.message);
 			if (!isBookletText(this.text)) main.createDiv({ cls: "booklet-design-banner", text: ui("note.notBooklet") });
+			// any other refusal is said here as the Booklet view says it, and the page stays open to repair it
+			else if (root.refusal !== undefined) main.createDiv({ cls: "booklet-design-banner", text: root.refusal });
 			this.armedEl = main.createDiv({ cls: "booklet-design-armedbar", attr: { role: "status" } });
 			this.armedEl.hidden = true;
 			const scroll = main.createDiv({ cls: "booklet-design-scroll" });
@@ -690,6 +699,21 @@ export class DesignView extends LockedTextView {
 		const key = this.canvas ? `${this.canvas.holder.kind}@${this.canvas.holder.start}|${this.canvas.firstPage}` : "";
 		if (this.scrollEl) this.scrollEl.scrollTop = key === this.pageKey ? top : 0;
 		this.pageKey = key;
+	}
+
+	/** The refusal alone: no page, no panel, no open block. */
+	private paintRefused(words: string | null): void {
+		this.drop();
+		this.releaseSaveKey();
+		this.edit = null;
+		this.armed = this.target = null;
+		this.popup = null;
+		this.root = null;
+		this.canvas = null;
+		this.drawn = null;
+		this.sel = null;
+		this.contentEl.empty();
+		drawRefusal(this.contentEl, words, () => void this.host.setMode(this.leaf, "markdown"));
 	}
 
 	/** Is this node drawn on the page (it is the page, the settings, or inside one of its blocks)? */
@@ -1726,6 +1750,8 @@ export class DesignView extends LockedTextView {
 	private async commit(before: string, after: string): Promise<"landed" | "stale" | "failed"> {
 		const file = this.file;
 		if (!file || !minimalChange(before, after)) return "failed";
+		// nothing is written into a note refused for its marker (the step back of an earlier change included)
+		if (isBookletText(before) && parseDesign(before).refusedMarker) return "failed";
 		// a pop-out window that is closing is let go first (window-gone.ts)
 		if (this.closingWindow) await windowGone(this.closingWindow);
 		let result: string;

@@ -8,7 +8,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { core, LINTER, py, pythonAvailable } from "./helpers.mjs";
 
-const { LP, PORTED, LINTER_TABLES, pyRegExp } = core;
+const { LP, PORTED, LINE_PATTERNS, LINTER_TABLES, pyRegExp } = core;
+/** The engine's pattern by the linter's name for it: what a note's lines are is the parse's, the rest the panel's. */
+const mine = (name) => LINE_PATTERNS[name] ?? LP[name];
 const skip = pythonAvailable() ? false : "the linter or python3 is not here";
 
 const LINES = [
@@ -96,7 +98,12 @@ const js = (re, line) => {
 test("the linter's module-level patterns match as Python matches them", { skip }, () => {
 	const pats = Object.fromEntries(Object.entries(LINTER_TABLES.patterns).map(([n, p]) => [n, [p.source, p.flags]]));
 	const want = pythonAnswers(pats);
-	for (const name of Object.keys(pats)) LINES.forEach((line, k) => assert.deepEqual(js(LP[name], line), want[name][k], `${name} on ${JSON.stringify(line)}`));
+	for (const name of Object.keys(pats)) {
+		assert.ok(mine(name), `the engine has no pattern ${name}`);
+		LINES.forEach((line, k) => {
+			assert.deepEqual(js(mine(name), line), want[name][k], `${name} on ${JSON.stringify(line)}`);
+		});
+	}
 });
 
 test("the hand-ported patterns match as Python matches them", { skip }, () => {

@@ -8,11 +8,12 @@
  *               then the piece's title selected.
  */
 import { Notice, type App, type Editor } from "obsidian";
+import { isBookletText, parseBooklet } from "booklet-engine";
 import { minimalChange } from "booklet-engine/editor-actions";
 import { impactOf, readerRefuses } from "booklet-engine/editor-guard";
 import type { Piece } from "booklet-engine/editor-pieces";
 import { applyPlan, planInsert, type InsertPlan } from "booklet-engine/editor-place";
-import { isBookletText, scan } from "booklet-engine/editor-scan";
+import { scan } from "booklet-engine/editor-scan";
 import { askToChange } from "./editor-modals";
 
 /**
@@ -43,6 +44,11 @@ export async function placePiece(app: App, ed: Editor, piece: Piece, line: numbe
 	// a note that is not a booklet takes one piece, its front matter, and only when it has no properties yet
 	if (!isBookletText(before) && !(piece.front && !scan(before).hasFrontMatter)) {
 		new Notice(piece.front ? "This note has properties already. Add `booklet:` with the format version to them." : "This note is not a booklet: it has no `booklet:` line in its properties.");
+		return null;
+	}
+	const book = isBookletText(before) ? parseBooklet(before) : null;
+	if (book?.refusedMarker) {
+		new Notice(book.refusal ?? "This note cannot be opened as a booklet.");
 		return null;
 	}
 	const plan = planInsert(before, line === null ? ed.getCursor() : { line, ch: 0 }, piece.text);

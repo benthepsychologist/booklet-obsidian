@@ -8670,6 +8670,12 @@
    "book": {
     "ok": true,
     "refusal": null,
+    "notDrawn": [
+     {
+      "line": 11,
+      "why": "a tab line cannot go inside a callout, so it was ignored."
+     }
+    ],
     "marker": "0.16",
     "frontMatter": {
      "booklet": "0.16",

@@ -3948,6 +3948,16 @@ button.booklet-edit-open:not(.clickable-icon):hover {
 	font-weight: var(--font-semibold);
 }
 
+/* a block the Booklet view does not draw, and why */
+.booklet-design-notdrawn {
+	margin: var(--size-4-1) 0;
+	padding: var(--size-2-2) var(--size-4-2);
+	border-left: var(--size-2-1) solid var(--color-orange);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	overflow-wrap: anywhere;
+}
+
 .booklet-design-banner,
 .booklet-design-armedbar {
 	flex: none;

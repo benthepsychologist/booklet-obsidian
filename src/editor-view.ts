@@ -161,6 +161,7 @@ export class EditorPanel extends ItemView {
 		const view = this.live();
 		const ed = view?.editor;
 		const doc = ed?.getValue() ?? "";
+		this.add.show(true);
 
 		if (!view || !ed) {
 			const src = this.side.bookletOpen();
@@ -185,6 +186,12 @@ export class EditorPanel extends ItemView {
 		if (!m.booklet) {
 			this.holds.setText("This note is not a booklet: it has no `booklet:` line in its properties. The front matter block under Structure makes a note with no properties one.");
 			for (const s of [this.line, this.options, this.fields]) s.show(false);
+			return;
+		}
+		if (m.refused !== null) {
+			// a note refused for its marker takes no edit: the panel says why, and offers nothing
+			this.holds.setText(m.refused);
+			for (const s of [this.add, this.line, this.options, this.fields]) s.show(false);
 			return;
 		}
 		this.holds.setText(m.holds);
